@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Android / Gradle (dji_android_adapter)
+# IMPORTANTE: nunca versionar local.properties (contém a DJI_APP_KEY)
+dji_android_adapter/local.properties
+dji_android_adapter/.gradle/
+dji_android_adapter/build/
+dji_android_adapter/app/build/
+dji_android_adapter/.idea/
+dji_android_adapter/*.iml
+dji_android_adapter/app/*.iml
+dji_android_adapter/.cxx/
+dji_android_adapter/captures/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

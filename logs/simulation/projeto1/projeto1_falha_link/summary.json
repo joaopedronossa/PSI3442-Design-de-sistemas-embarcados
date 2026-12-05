@@ -1,0 +1,35 @@
+{
+  "project": "projeto1_familiarizacao",
+  "environment": "simulation",
+  "scenario": "projeto1_falha_link",
+  "seed": 202,
+  "time_scale": 50.0,
+  "reference_point": "bottom_chassis_sensor_plane_center",
+  "final_state": "FAILSAFE",
+  "success": false,
+  "failsafe_reason": "TELEMETRY_LINK_TIMEOUT",
+  "total_duration_s": 87.05,
+  "samples_recorded": 1741,
+  "events_recorded": 8,
+  "metrics": {
+    "max_height_err_m": 0.0307,
+    "max_crosstrack_err_m": 0.0037,
+    "closure_err_est_m": 0.0,
+    "closure_err_gt_m": null,
+    "max_final_zone_vz_mps": 0.1336,
+    "vertex_hover_durations_s": {
+      "A": 60.05
+    },
+    "vertex_hover_resets": {
+      "A": 0
+    }
+  },
+  "acceptance_checks_p01_p06": {
+    "P01_P02_height_within_tol": true,
+    "P02_crosstrack_within_tol": true,
+    "P03_all_vertices_60s": false,
+    "P04_touchdown_confirmed": true,
+    "P04_P05_soft_landing_vz": true,
+    "P05_closure_est_within_tol": true
+  }
+}

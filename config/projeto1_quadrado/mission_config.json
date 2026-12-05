@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "project": "projeto1_familiarizacao",
+  "description": "Configuração da missão preliminar do quadrado (P01-P06) para DJI Mini 4 Pro em ambiente indoor (sala de aula).",
+  "aircraft": {
+    "model": "DJI Mini 4 Pro",
+    "mass_kg": 0.249,
+    "dimensions_unfolded_with_props_m": {
+      "length": 0.298,
+      "width": 0.373,
+      "height": 0.101
+    },
+    "reference_point": {
+      "name": "bottom_chassis_sensor_plane_center",
+      "description": "Centro geométrico da face inferior do chassi no plano dos sensores inferiores (visão + infravermelho 3D).",
+      "floor_to_reference_resting_offset_m": 0.025,
+      "reference_to_top_offset_m": 0.076,
+      "note": "Aferir floor_to_reference_resting_offset_m no drone físico do laboratório antes dos testes e manter constante em todas as medições (P01)."
+    },
+    "official_vps_hover_accuracy_m": {
+      "horizontal": 0.10,
+      "vertical": 0.10
+    },
+    "downward_sensor_range_m": {
+      "min": 0.30,
+      "max": 12.00
+    }
+  },
+  "coordinate_frame": {
+    "name": "LOCAL_ENU_TAKEOFF",
+    "origin": "Projeção no piso do ponto de referência geométrico no instante da decolagem (0, 0, 0).",
+    "axes": {
+      "+x": "Horizontal, alinhado à frente inicial da aeronave (yaw_0)",
+      "+y": "Horizontal, 90 graus à esquerda de +x (mão direita)",
+      "+z": "Vertical para cima, perpendicular ao piso"
+    },
+    "yaw_policy": "FIXED_AT_TAKEOFF_YAW"
+  },
+  "trajectory": {
+    "target_altitude_m": 1.80,
+    "square_side_m": 1.50,
+    "direction": "CCW",
+    "hover_duration_s": 60.0,
+    "return_stabilization_s": 2.5,
+    "require_second_hover_at_A": false,
+    "waypoints": [
+      { "id": "A", "x_m": 0.00, "y_m": 0.00, "z_m": 1.80, "hover_s": 60.0 },
+      { "id": "B", "x_m": 1.50, "y_m": 0.00, "z_m": 1.80, "hover_s": 60.0 },
+      { "id": "C", "x_m": 1.50, "y_m": 1.50, "z_m": 1.80, "hover_s": 60.0 },
+      { "id": "D", "x_m": 0.00, "y_m": 1.50, "z_m": 1.80, "hover_s": 60.0 },
+      { "id": "A_RETURN", "x_m": 0.00, "y_m": 0.00, "z_m": 1.80, "hover_s": 0.0 }
+    ]
+  },
+  "acceptance_criteria_p05": {
+    "position_xy_vertex_tol_m": 0.20,
+    "position_xy_path_crosstrack_tol_m": 0.25,
+    "square_closure_external_tol_m": 0.30,
+    "altitude_z_tol_m": 0.15,
+    "hover_speed_3d_max_mps": 0.15,
+    "hover_speed_z_max_mps": 0.10,
+    "soft_landing_touchdown_vz_max_mps": 0.20,
+    "soft_landing_final_zone_z_m": 0.35,
+    "reset_hover_timer_on_violation": true,
+    "vertex_entry_settle_s": 1.0
+  },
+  "control": {
+    "loop_rate_hz": 20.0,
+    "cruise_speed_xy_mps": 0.35,
+    "max_speed_xy_mps": 0.45,
+    "max_accel_xy_mps2": 0.25,
+    "ascent_speed_z_mps": 0.35,
+    "descent_speed_stage1_mps": 0.28,
+    "descent_stage1_end_z_m": 0.45,
+    "descent_speed_stage2_mps": 0.12,
+    "auto_land_trigger_z_m": 0.18,
+    "max_yaw_rate_degps": 20.0,
+    "hover_deadband_xy_m": 0.03,
+    "hover_deadband_z_m": 0.02,
+    "gains": {
+      "kp_xy": 0.85,
+      "kd_xy": 0.15,
+      "kp_z": 1.10,
+      "ki_z": 0.10,
+      "kd_z": 0.10,
+      "kp_yaw": 1.20
+    }
+  },
+  "safety_and_geofence": {
+    "geofence_m": {
+      "x_min": -0.60,
+      "x_max": 2.10,
+      "y_min": -0.60,
+      "y_max": 2.10,
+      "z_min": -0.05,
+      "z_max": 2.40
+    },
+    "min_battery_takeoff_pct": 35,
+    "failsafe_battery_land_pct": 20,
+    "telemetry_timeout_s": 0.40,
+    "link_loss_land_grace_s": 2.0,
+    "takeoff_timeout_s": 20.0,
+    "leg_timeout_s": 20.0,
+    "vertex_total_timeout_s": 180.0,
+    "landing_timeout_s": 25.0,
+    "use_gnss_rth": false
+  },
+  "logging": {
+    "rate_hz": 20.0,
+    "real_flight_dir": "logs/real_flight/projeto1",
+    "simulation_dir": "logs/simulation/projeto1",
+    "format": ["csv", "jsonl"]
+  }
+}

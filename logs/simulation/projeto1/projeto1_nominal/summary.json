@@ -1,0 +1,42 @@
+{
+  "project": "projeto1_familiarizacao",
+  "environment": "simulation",
+  "scenario": "projeto1_nominal",
+  "seed": 42,
+  "time_scale": 50.0,
+  "reference_point": "bottom_chassis_sensor_plane_center",
+  "final_state": "DONE",
+  "success": true,
+  "failsafe_reason": null,
+  "total_duration_s": 284.4,
+  "samples_recorded": 5689,
+  "events_recorded": 19,
+  "metrics": {
+    "max_height_err_m": 0.028,
+    "max_crosstrack_err_m": 0.0852,
+    "closure_err_est_m": 0.0485,
+    "closure_err_gt_m": 0.0948,
+    "max_final_zone_vz_mps": 0.1481,
+    "vertex_hover_durations_s": {
+      "A": 60.05,
+      "B": 60.05,
+      "C": 60.05,
+      "D": 60.05
+    },
+    "vertex_hover_resets": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0
+    }
+  },
+  "acceptance_checks_p01_p06": {
+    "P01_P02_height_within_tol": true,
+    "P02_crosstrack_within_tol": true,
+    "P03_all_vertices_60s": true,
+    "P04_touchdown_confirmed": true,
+    "P04_P05_soft_landing_vz": true,
+    "P05_closure_est_within_tol": true,
+    "P05_closure_gt_within_tol": true
+  }
+}

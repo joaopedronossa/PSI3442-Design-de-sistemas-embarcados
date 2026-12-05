@@ -1,0 +1,34 @@
+{
+  "name": "projeto1_falha_bateria",
+  "description": "Injeta queda de bateria abaixo do limite crítico (18%) durante o voo pairado em A para validar a transição segura para FAILSAFE e pouso suave.",
+  "seed": 303,
+  "sim_time_scale": 50.0,
+  "initial_battery_pct": 85.0,
+  "resting_offset_m": 0.025,
+  "dynamics": {
+    "command_latency_s": 0.08,
+    "tau_xy_s": 0.22,
+    "tau_z_s": 0.18,
+    "tau_yaw_s": 0.12
+  },
+  "sensor_model": {
+    "vel_noise_std_mps": 0.015,
+    "vps_moving_bias_x_mps": 0.004,
+    "vps_moving_bias_y_mps": -0.003,
+    "ultrasonic_noise_std_m": 0.015,
+    "ultrasonic_quantization_m": 0.10,
+    "baro_noise_std_m": 0.012,
+    "baro_drift_rate_mps": 0.0005,
+    "yaw_noise_std_deg": 0.20
+  },
+  "faults": {
+    "gusts": [],
+    "link_losses": [],
+    "battery_drops": [
+      {
+        "at_s": 30.0,
+        "target_pct": 18.0
+      }
+    ]
+  }
+}

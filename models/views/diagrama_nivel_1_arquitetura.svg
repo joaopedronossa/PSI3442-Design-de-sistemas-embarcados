@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="820" viewBox="0 0 1360 820">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <rect width="1360" height="820" fill="#f8fafc"/>
+
+  <!-- Cabecalho -->
+  <rect x="0" y="0" width="1360" height="58" fill="#0f172a"/>
+  <text x="24" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">
+    PSI3442 (P2) — Diagrama SysML 2.0 — Nível 1: Decomposição Funcional, Alocação e Reutilização P1 ↔ P2
+  </text>
+  <text x="24" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">
+    Pacote: Nivel1_ArquiteturaFuncional | 7 Funções (F1..F7), Interfaces Python ↔ Android ↔ RC-N2 ↔ Mini 4 Pro e Máquinas de Estados
+  </text>
+
+  <!-- Legenda -->
+  <rect x="24" y="68" width="1312" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="38" y="76" width="14" height="14" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="58" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#166534" font-weight="bold">100% Reutilizada (P1 + P2)</text>
+
+  <rect x="245" y="76" width="14" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="265" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e3a8a" font-weight="bold">Reutilizada + Estendida (P1 → P2)</text>
+
+  <rect x="495" y="76" width="14" height="14" rx="3" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="515" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#581c87" font-weight="bold">Específica do Projeto 2 (Balões)</text>
+
+  <rect x="745" y="76" width="14" height="14" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/>
+  <text x="765" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#334155" font-weight="bold">Hardware DJI (Controlador Fechado)</text>
+
+  <rect x="1015" y="76" width="14" height="14" rx="3" fill="#fef3c7" stroke="#b45309" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <text x="1035" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#92400e" font-weight="bold">Simulador Plugável (Mesmo DroneAdapter)</text>
+
+  <!-- LANE 1: ESTACAO DO OPERADOR -->
+  <rect x="24" y="112" width="218" height="552" rx="10" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+  <rect x="24" y="112" width="218" height="40" rx="10" fill="#1e293b"/>
+  <text x="133" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#cbd5e1">«part»</text>
+  <text x="133" y="145" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">EstacaoOperador</text>
+
+  <rect x="38" y="172" width="190" height="170" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="133" y="193" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">F7: Registrar Resultados</text>
+  <text x="133" y="209" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#14532d">e Observabilidade</text>
+  <text x="48" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Painel ao vivo (R08)</text>
+  <text x="48" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Série temporal CSV 20 Hz</text>
+  <text x="48" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Eventos JSONL (resets 60 s)</text>
+  <text x="48" y="286" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Resumo P05 + SVG</text>
+  <text x="48" y="304" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#15803d">• Separa sim vs real (P06)</text>
+  <text x="48" y="328" font-family="Consolas, monospace" font-size="10" fill="#166534">[REUTILIZADA 100% P1+P2]</text>
+
+  <rect x="38" y="372" width="190" height="132" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="133" y="394" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Interface Operador</text>
+  <text x="48" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Selecionar P1 ou P2</text>
+  <text x="48" y="436" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Carregar mission_config</text>
+  <text x="48" y="454" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Comando START / ABORT</text>
+  <text x="48" y="472" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#b91c1c">• Parada imediata segura</text>
+
+  <rect x="38" y="532" width="190" height="114" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="133" y="553" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Alocação SysML N1</text>
+  <text x="48" y="575" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">allocate F7 -&gt; Estacao</text>
+  <text x="48" y="593" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">satisfy P06, R08</text>
+  <text x="48" y="616" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#475569">Exportação auditável em</text>
+  <text x="48" y="632" font-family="Consolas, monospace" font-size="10" fill="#475569">logs/{sim,real_flight}/</text>
+
+  <!-- LANE 2: APLICACAO DE MISSAO PYTHON -->
+  <rect x="272" y="112" width="490" height="552" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.5"/>
+  <rect x="272" y="112" width="490" height="40" rx="10" fill="#1d4ed8"/>
+  <text x="517" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#dbeafe">«part» (Executa no Notebook — Loop 20 Hz)</text>
+  <text x="517" y="145" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#ffffff">AplicacaoMissaoPython (src/mission_core)</text>
+
+  <!-- F2: Percepcao (P2) -->
+  <rect x="290" y="172" width="216" height="136" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+  <text x="398" y="193" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#581c87">F2: Perceber e Classificar</text>
+  <text x="398" y="209" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#581c87">Alvos (Câmera)</text>
+  <text x="300" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Segmentação cores-alvo (R02)</text>
+  <text x="300" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Discrimina cores não alvo</text>
+  <text x="300" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Trata iluminação e oclusões</text>
+  <text x="300" y="294" font-family="Consolas, monospace" font-size="10" fill="#6b21a8">[ESPECÍFICA PROJETO 2]</text>
+
+  <!-- F3: Estimacao -->
+  <rect x="528" y="172" width="216" height="136" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="636" y="193" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">F3: Estimar Estado Indoor</text>
+  <text x="636" y="209" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">e Distância ao Alvo</text>
+  <text x="538" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Pose LOCAL_ENU (sem GNSS)</text>
+  <text x="538" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Fusão altura IR 1 dm + baro</text>
+  <text x="538" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Odometria VPS + ZUPT</text>
+  <text x="538" y="283" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e3a8a">• P2: dist. 0&lt;d≤5 cm + incerteza</text>
+  <text x="538" y="300" font-family="Consolas, monospace" font-size="10" fill="#1d4ed8">[REUTILIZADA + ESTENDIDA P2]</text>
+
+  <!-- F6: Supervisao -->
+  <rect x="290" y="338" width="216" height="142" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="398" y="359" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">F6: Supervisionar</text>
+  <text x="398" y="375" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">Restrições, 60 s e Falhas</text>
+  <text x="300" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• FSM completa P1 e P2 (P06/R03)</text>
+  <text x="300" y="414" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Cronômetro 60 s + reinício P05/R04</text>
+  <text x="300" y="431" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Geofence, obstáculos, bateria, link</text>
+  <text x="300" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#b91c1c">• FAILSAFE indoor (sem RTH GNSS)</text>
+  <text x="300" y="470" font-family="Consolas, monospace" font-size="10" fill="#1d4ed8">[REUTILIZADA + ESTENDIDA P2]</text>
+
+  <!-- F4: Planejamento -->
+  <rect x="528" y="338" width="216" height="142" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="636" y="359" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">F4: Planejar Missão</text>
+  <text x="636" y="375" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">e Trajetória</text>
+  <text x="538" y="397" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• P1: Quadrado 1,50 m a 1,80 m</text>
+  <text x="538" y="414" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Perfil trapezoidal (v=0,35 m/s)</text>
+  <text x="538" y="431" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• P2: Busca, seleção, aproximação</text>
+  <text x="538" y="448" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">  relativa e afastamento seguro</text>
+  <text x="538" y="470" font-family="Consolas, monospace" font-size="10" fill="#1d4ed8">[ESTENDIDA P1 → P2]</text>
+
+  <!-- F5: Controle -->
+  <rect x="290" y="508" width="454" height="138" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2.2"/>
+  <text x="517" y="530" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#14532d">
+    F5: Controlar Voo, Hover e Aproximação (Malha Fechada 20 Hz)
+  </text>
+  <text x="306" y="553" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• PD horizontal (XY) + PID vertical com anti-windup (Z) + P de guinada (Yaw fixo ψ₀)</text>
+  <text x="306" y="572" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Rotação LOCAL_ENU → BODY + saturação (v_xy ≤ 0,45 m/s, |v_z| ≤ 0,35 m/s) + deadband hover</text>
+  <text x="306" y="591" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Pouso suave em 2 etapas (P04): -0,28 m/s até 0,45 m → -0,12 m/s até toque (≤ 0,20 m/s)</text>
+  <text x="306" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#15803d">• Saída única: VelocityCommand(vx_body, vy_body, vz_up, yaw_rate) via DroneAdapter</text>
+  <text x="306" y="634" font-family="Consolas, monospace" font-size="10.5" fill="#166534">[REUTILIZADA 100% ENTRE PROJETO 1 E PROJETO 2]</text>
+
+  <!-- LANE 3: ADAPTADOR ANDROID -->
+  <rect x="802" y="112" width="256" height="366" rx="10" fill="#ffffff" stroke="#0369a1" stroke-width="2"/>
+  <rect x="802" y="112" width="256" height="40" rx="10" fill="#0369a1"/>
+  <text x="930" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#bae6fd">«part» (Android arm64-v8a)</text>
+  <text x="930" y="145" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">AdaptadorAndroidMSDKv5</text>
+
+  <rect x="816" y="172" width="228" height="136" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="930" y="193" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">F1: Adquirir Imagens</text>
+  <text x="930" y="209" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">e Telemetria (MSDK v5)</text>
+  <text x="826" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• KeyManager (20 Hz): IR, Vel, Att</text>
+  <text x="826" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• ICameraStreamManager (P2)</text>
+  <text x="826" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Ponte JSON/WebSocket ↔ Python</text>
+  <text x="826" y="294" font-family="Consolas, monospace" font-size="10" fill="#1d4ed8">[REUTILIZADA + VÍDEO P2]</text>
+
+  <rect x="816" y="328" width="228" height="134" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="930" y="349" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">Virtual Stick + Watchdog</text>
+  <text x="826" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• sendVirtualStickAdvancedParam</text>
+  <text x="826" y="389" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Modo VELOCITY / BODY (20 Hz)</text>
+  <text x="826" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">• Sem link &gt; 0,35 s → Hover</text>
+  <text x="826" y="425" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#b91c1c">• Sem link &gt; 2,0 s → Pouso local</text>
+  <text x="826" y="449" font-family="Consolas, monospace" font-size="10" fill="#166534">[SEGURANÇA INDOOR R07]</text>
+
+  <!-- LANE 4: HARDWARE DJI -->
+  <rect x="1096" y="112" width="240" height="366" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <rect x="1096" y="112" width="240" height="40" rx="10" fill="#475569"/>
+  <text x="1216" y="130" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#e2e8f0">Cadeia Hardware DJI</text>
+  <text x="1216" y="145" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#ffffff">RC-N2 ↔ Mini 4 Pro</text>
+
+  <rect x="1110" y="172" width="212" height="114" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="1216" y="193" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">«part» ControleRemotoRCN2</text>
+  <text x="1120" y="216" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• USB Host (protocolo AOA)</text>
+  <text x="1120" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Rádio enlace DJI O4</text>
+  <text x="1120" y="252" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#9a3412">• Prioridade física do piloto</text>
+  <text x="1120" y="272" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#64748b">(RC 2 com tela não suporta MSDK)</text>
+
+  <rect x="1110" y="320" width="212" height="142" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+  <text x="1216" y="341" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">«part» AeronaveDJIMini4Pro</text>
+  <text x="1120" y="364" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Controlador de voo fechado</text>
+  <text x="1120" y="382" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• VPS inferior + IR 3D (0,3-12 m)</text>
+  <text x="1120" y="400" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• IMU + Barômetro + Gimbal 4K</text>
+  <text x="1120" y="418" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#1e293b">• Hover VPS: ±0,10 m (XY e Z)</text>
+  <text x="1120" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-weight="bold" fill="#475569">Sem código de missão embarcado</text>
+
+  <!-- SIMULADOR PLUGAVEL (INFERIOR DIREITO) -->
+  <rect x="802" y="508" width="534" height="156" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="802" y="508" width="534" height="34" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="1069" y="530" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#92400e">
+    «part» Simulador3DLocal — Alternativa Plugável via DroneAdapter (Testes sem Aeronave)
+  </text>
+  <text x="818" y="564" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Substitui toda a cadeia Android ↔ RC-N2 ↔ Mini 4 Pro sem alterar 1 linha do núcleo de missão.</text>
+  <text x="818" y="584" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Modela latência de 80 ms, quantização 1 dm do sensor inferior, deriva barométrica e ruído VPS.</text>
+  <text x="818" y="604" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Injeta rajadas, perda de link e queda de bateria com semente determinística (R09).</text>
+  <text x="818" y="624" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#92400e">• Separa TelemetryFrame (algoritmo) de SimGroundTruth (apenas auditoria pós-voo — R05).</text>
+  <text x="818" y="646" font-family="Consolas, monospace" font-size="10.5" fill="#78350f">Status atual: IMPLEMENTADO E VERIFICADO (10/10 testes OK, escala 50x registrada em logs/simulation/)</text>
+
+  <!-- SETAS INTERNAS DE FLUXO -->
+  <!-- F1 -> F2/F3 (Wi-Fi Python <-> Android) -->
+  <line x1="816" y1="215" x2="746" y2="215" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="781" y="205" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1d4ed8">Telem/Img</text>
+
+  <!-- F5 -> Virtual Stick Android -->
+  <path d="M 744 548 L 782 548 L 782 392 L 814 392" fill="none" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arr-blue)"/>
+  <text x="782" y="382" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#1d4ed8">Cmd 20Hz</text>
+
+  <!-- F5 <-> Simulador -->
+  <line x1="744" y1="596" x2="800" y2="596" stroke="#b45309" stroke-width="2" stroke-dasharray="4,3" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+
+  <!-- Android <-> RC-N2 -->
+  <line x1="1044" y1="226" x2="1108" y2="226" stroke="#334155" stroke-width="2" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+  <text x="1076" y="216" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#334155">USB AOA</text>
+
+  <!-- RC-N2 <-> Mini 4 Pro -->
+  <line x1="1216" y1="286" x2="1216" y2="318" stroke="#334155" stroke-width="2" marker-start="url(#arr-dark)" marker-end="url(#arr-dark)"/>
+  <text x="1256" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" font-weight="bold" fill="#334155">DJI O4</text>
+
+  <!-- Fluxos internos Python -->
+  <line x1="506" y1="240" x2="526" y2="240" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="636" y1="308" x2="636" y2="336" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="528" y1="300" x2="506" y2="345" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="506" y1="410" x2="526" y2="410" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="636" y1="480" x2="636" y2="506" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+  <line x1="398" y1="480" x2="398" y2="506" stroke="#334155" stroke-width="1.6" marker-end="url(#arr-dark)"/>
+
+  <!-- Python <-> Estacao Operador -->
+  <line x1="290" y1="382" x2="230" y2="270" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <line x1="228" y1="435" x2="288" y2="435" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+
+  <!-- FAIXA INFERIOR: MAQUINAS DE ESTADOS (P06 / R03) -->
+  <rect x="24" y="684" width="648" height="116" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="24" y="684" width="648" height="26" rx="8" fill="#dbeafe"/>
+  <text x="348" y="702" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#1e3a8a">
+    «state machine» MaquinaEstadosProjeto1 (Estados Obrigatórios de P06)
+  </text>
+  <text x="38" y="732" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">
+    INIT -&gt; TAKEOFF -&gt; HOVER_VERTEX (60s em A,B,C,D) &lt;-&gt; MOVE_LEG (A-&gt;B-&gt;C-&gt;D)
+  </text>
+  <text x="38" y="754" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">
+         -&gt; RETURN_LEG (D-&gt;A) -&gt; STABILIZE_RETURN (2,5s) -&gt; LAND -&gt; DONE
+  </text>
+  <text x="38" y="780" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#b91c1c">
+    Qualquer estado → FAILSAFE (bateria ≤ 20%, link &gt; 0,40 s, geofence, timeout, abort) → Hover + Pouso suave local
+  </text>
+
+  <rect x="688" y="684" width="648" height="116" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="1.8"/>
+  <rect x="688" y="684" width="648" height="26" rx="8" fill="#f3e8ff"/>
+  <text x="1012" y="702" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#581c87">
+    «state machine» MaquinaEstadosProjeto2 (Autonomia dos Balões — R03, R04, R07)
+  </text>
+  <text x="702" y="732" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">
+    INIT -&gt; DECOLAGEM -&gt; BUSCA -&gt; SELECAO_ALVO -&gt; APROXIMACAO &lt;-&gt; PERMANENCIA_5CM (60s)
+  </text>
+  <text x="702" y="754" font-family="Consolas, monospace" font-size="11.5" font-weight="bold" fill="#0f172a">
+         -&gt; AFASTAMENTO -&gt; (proximo alvo em BUSCA | POUSO_SEGURO -&gt; CONCLUIDO)
+  </text>
+  <text x="702" y="780" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7e22ce">
+    Perda de detecção/oclusão → ESPERA_RECUPERACAO (reinicia 60 s) | Falha crítica → FAILSAFE (pouso local)
+  </text>
+</svg>

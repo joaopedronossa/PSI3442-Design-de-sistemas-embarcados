@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1380" height="860" viewBox="0 0 1380 860">
+  <defs>
+    <marker id="a-slate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="a-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="a-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+
+  <rect width="1380" height="860" fill="#f8fafc"/>
+
+  <!-- Cabecalho -->
+  <rect x="0" y="0" width="1380" height="58" fill="#0f172a"/>
+  <text x="24" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">
+    PSI3442 (P2) — Diagrama SysML 2.0 — Nível 2 (Implementação): Módulos, Contratos SI, Taxas e Arquivos
+  </text>
+  <text x="24" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">
+    Pacote: NivelN_Implementacao | Mapeamento 1-para-1 entre funções folha, classes/módulos, unidades SI, referenciais e arquivos reais do repositório
+  </text>
+
+  <!-- Legenda -->
+  <rect x="24" y="68" width="1332" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <rect x="38" y="76" width="14" height="14" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="58" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#166534">Implementado e Testado (10/10 testes passando)</text>
+
+  <rect x="390" y="76" width="14" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="410" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Planejado Etapa 4 (Adaptador DJI Real MSDK v5)</text>
+
+  <rect x="755" y="76" width="14" height="14" rx="3" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="775" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#581c87">Planejado Projeto 2 (Percepção e Missão Balões)</text>
+
+  <text x="1120" y="87" font-family="Consolas, monospace" font-size="11" fill="#475569">Taxa controle: 20 Hz (dt=50 ms)</text>
+
+  <!-- CAMADA 1: CONFIGURACAO E EXECUTAVEIS -->
+  <rect x="24" y="108" width="1332" height="122" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="38" y="128" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569">
+    CAMADA 1 — CONFIGURAÇÃO PARAMETRIZADA E APLICATIVOS DE MISSÃO (src/projects/ + config/)
+  </text>
+
+  <rect x="40" y="140" width="415" height="78" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="52" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">Mod_ConfigLoader — config_loader.py</text>
+  <text x="52" y="177" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">config/projeto1_quadrado/mission_config.json</text>
+  <text x="52" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Vértices A..D (1,50 m, z=1,80 m), P05 (ε_xy=0,20, ε_z=0,15, v≤0,15, vz≤0,20)</text>
+  <text x="52" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#15803d">Satisfaz: P01, P02, P05, R01 | Zero dependências externas</text>
+
+  <rect x="480" y="140" width="420" height="78" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="492" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">Mod_Projeto1Runner — run_square_mission.py</text>
+  <text x="492" y="177" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">src/projects/projeto1_familiarizacao/run_square_mission.py</text>
+  <text x="492" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">CLI: --mode sim|dji, --scenario, --all-scenarios, --realtime</text>
+  <text x="492" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#15803d">Satisfaz: P06, R09 | Executa mesma lógica no simulador e no Mini 4 Pro</text>
+
+  <rect x="925" y="140" width="415" height="78" rx="7" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8"/>
+  <text x="937" y="159" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#581c87">Mod_BalloonMissionP2 — run_balloon_mission.py</text>
+  <text x="937" y="177" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">src/projects/projeto2_baloes/ + config/projeto2_baloes/</text>
+  <text x="937" y="194" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">Busca, seleção, aproximação 0 &lt; d ≤ 5 cm, permanência 60 s, afastamento</text>
+  <text x="937" y="210" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#6b21a8">Satisfaz: R01, R03, R04 | Reutiliza mission_core + DroneAdapter</text>
+
+  <!-- CAMADA 2: NUCLEO DE MISSAO REUTILIZAVEL -->
+  <rect x="24" y="250" width="1332" height="270" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="38" y="270" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">
+    CAMADA 2 — NÚCLEO REUTILIZÁVEL DE MISSÃO (src/mission_core/) — Referenciais: LOCAL_ENU_TAKEOFF, BODY e CAMERA
+  </text>
+
+  <!-- Linha 1 da Camada 2 -->
+  <rect x="40" y="284" width="415" height="106" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="52" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">Mod_IndoorStateEstimator (F3)</text>
+  <text x="52" y="320" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">src/mission_core/estimation/state_estimator.py</text>
+  <text x="52" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Altura z: EMA viés baro (α=0,02) + vz + IR 1 dm (0,3-12 m)</text>
+  <text x="52" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• XY: integração vel. VPS (BODY→ENU) + ZUPT (&lt; 0,025 m/s)</text>
+  <text x="52" y="374" font-family="Consolas, monospace" font-size="10" fill="#166534">Saída: Pose3D(x,y,z [m], vx,vy,vz [m/s], yaw [deg])</text>
+
+  <rect x="480" y="284" width="420" height="106" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="492" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">Mod_TrapezoidalSquarePlanner (F4)</text>
+  <text x="492" y="320" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">src/mission_core/planning/square_planner.py</text>
+  <text x="492" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• TrapezoidalLegPlanner.sample(t): v_cruz=0,35 m/s, a=0,25 m/s²</text>
+  <text x="492" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• cross_track_error_xy(): desvio perpendicular à aresta ideal</text>
+  <text x="492" y="374" font-family="Consolas, monospace" font-size="10" fill="#166534">Saída: LegReference(x_ref, y_ref, z_ref, vx_ff, vy_ff)</text>
+
+  <rect x="925" y="284" width="415" height="106" rx="7" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8"/>
+  <text x="937" y="303" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#581c87">Mod_BalloonPerceptionP2 + DistEstimator (F2/F3)</text>
+  <text x="937" y="320" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">mission_core/perception/ + estimation/distance_estimator.py</text>
+  <text x="937" y="338" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Classificação cor-alvo vs não alvo + oclusão (15-30 fps)</text>
+  <text x="937" y="355" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Estimação distância d (superfície → envelope hélices) + σ_d</text>
+  <text x="937" y="374" font-family="Consolas, monospace" font-size="10" fill="#6b21a8">Saída: BalloonObservation(cor, bbox, d_m, incerteza_m)</text>
+
+  <!-- Linha 2 da Camada 2 -->
+  <rect x="40" y="404" width="415" height="104" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="52" y="423" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">Mod_PositionVelocityController (F5)</text>
+  <text x="52" y="440" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">src/mission_core/control/flight_controller.py</text>
+  <text x="52" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• PD XY + PID Z (anti-windup) + P Yaw + deadband hover (3 cm)</text>
+  <text x="52" y="475" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Pouso suave 2 etapas: -0,28 m/s (z&gt;0,45 m) → -0,12 m/s</text>
+  <text x="52" y="494" font-family="Consolas, monospace" font-size="10" fill="#166534">Saída: VelocityCommand(vx_body, vy_body, vz_up, yaw_rate)</text>
+
+  <rect x="480" y="404" width="420" height="104" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="492" y="423" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">Mod_SquareMissionSupervisor (F6)</text>
+  <text x="492" y="440" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">src/mission_core/supervision/mission_supervisor.py</text>
+  <text x="492" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• FSM 9 estados + _check_hover_tolerances() (60,0 s + reset P05)</text>
+  <text x="492" y="475" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Geofence, bateria ≤ 20%, link &gt; 0,40 s, timeout → FAILSAFE</text>
+  <text x="492" y="494" font-family="Consolas, monospace" font-size="10" fill="#b91c1c">use_gnss_rth = False | Hover 1 s + pouso vertical local</text>
+
+  <rect x="925" y="404" width="415" height="104" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="1.8"/>
+  <text x="937" y="423" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#14532d">Mod_MissionLogger (F7)</text>
+  <text x="937" y="440" font-family="Consolas, monospace" font-size="10.5" fill="#1e293b">src/mission_core/telemetry_ui/mission_logger.py</text>
+  <text x="937" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Grava telemetry.csv (20 Hz), events.jsonl, summary.json, SVG</text>
+  <text x="937" y="475" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Separa ground_truth_eval.csv (somente auditoria simulação)</text>
+  <text x="937" y="494" font-family="Consolas, monospace" font-size="10" fill="#166534">Saída: logs/{simulation,real_flight}/projeto1/&lt;cenario&gt;/</text>
+
+  <!-- CAMADA 3: CONTRATO UNICO DE ADAPTACAO -->
+  <rect x="24" y="546" width="1332" height="84" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2.5"/>
+  <text x="40" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#065f46">
+    CAMADA 3 — CONTRATO DE INTERFACE ÚNICO: DroneAdapter (src/adapters/common/drone_adapter.py + types.py)
+  </text>
+  <text x="40" y="590" font-family="Consolas, monospace" font-size="11.5" fill="#0f172a">
+    Métodos: connect() | disconnect() | takeoff() | land() | send_velocity(VelocityCommand) | stop_hover() | get_telemetry() -&gt; TelemetryFrame | step(dt_s)
+  </text>
+  <text x="40" y="614" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#047857">
+    Garante isolamento total entre lógica de missão e hardware/simulador. TelemetryFrame contém apenas observações de sensor (nunca verdade de referência — R05).
+  </text>
+
+  <!-- CAMADA 4: BACKENDS PLUGAVEIS -->
+  <!-- Esquerda: Simulador -->
+  <rect x="24" y="658" width="650" height="178" rx="10" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <rect x="24" y="658" width="650" height="32" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="349" y="679" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#14532d">
+    BACKEND A — SIMULAÇÃO 3D (Implementado e Verificado)
+  </text>
+
+  <rect x="40" y="704" width="280" height="118" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="52" y="723" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#14532d">SimAdapter (sim_bridge)</text>
+  <text x="52" y="740" font-family="Consolas, monospace" font-size="10" fill="#1e293b">src/adapters/sim_bridge/sim_adapter.py</text>
+  <text x="52" y="758" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• environment_name = "simulation"</text>
+  <text x="52" y="775" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• time_scale = 50x (ou 1x --realtime)</text>
+  <text x="52" y="792" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• get_ground_truth_for_eval() separado</text>
+  <text x="52" y="810" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#15803d">4 cenários JSON em cenarios_simulacao/</text>
+
+  <rect x="346" y="704" width="312" height="118" rx="7" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+  <text x="358" y="723" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#14532d">Mini4ProSimulator (Física 3D)</text>
+  <text x="358" y="740" font-family="Consolas, monospace" font-size="10" fill="#1e293b">src/simulator/mini4pro_physics.py</text>
+  <text x="358" y="758" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Latência 80 ms, τ_xy=0,22 s, τ_z=0,18 s</text>
+  <text x="358" y="775" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• IR 1 dm (0,3-12 m), baro drift, ruído VPS</text>
+  <text x="358" y="792" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Injeção: rajadas, perda link, bateria 18%</text>
+  <text x="358" y="810" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#15803d">• Watchdog local 0,35 s / pouso 2,0 s</text>
+
+  <line x1="320" y1="762" x2="344" y2="762" stroke="#15803d" stroke-width="2" marker-start="url(#a-green)" marker-end="url(#a-green)"/>
+
+  <!-- Direita: Voo Real DJI -->
+  <rect x="706" y="658" width="650" height="178" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="706" y="658" width="650" height="32" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="1031" y="679" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1e3a8a">
+    BACKEND B — VOO REAL DJI MINI 4 PRO (Planejado Etapa 4)
+  </text>
+
+  <rect x="722" y="704" width="212" height="118" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="732" y="723" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">DjiBridgeAdapter</text>
+  <text x="732" y="740" font-family="Consolas, monospace" font-size="9.5" fill="#1e293b">adapters/dji_bridge/</text>
+  <text x="732" y="758" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Cliente WebSocket JSON</text>
+  <text x="732" y="775" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• Heartbeat 20 Hz + timeout</text>
+  <text x="732" y="792" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• environment="real_flight"</text>
+  <text x="732" y="810" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1d4ed8">• time_scale = 1.0 (real)</text>
+
+  <rect x="960" y="704" width="230" height="118" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="970" y="723" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Android MSDK v5 (Kotlin)</text>
+  <text x="970" y="740" font-family="Consolas, monospace" font-size="9.5" fill="#1e293b">dji_android_adapter/ (arm64)</text>
+  <text x="970" y="758" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• IVirtualStickManager (20 Hz)</text>
+  <text x="970" y="775" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#334155">• KeyManager + CameraStream</text>
+  <text x="970" y="792" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#b91c1c">• Watchdog 0,35 s / 2,0 s</text>
+  <text x="970" y="810" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#1d4ed8">• Flavor mock p/ teste de rede</text>
+
+  <rect x="1214" y="704" width="128" height="118" rx="7" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="1278" y="726" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a">RC-N2 (AOA)</text>
+  <text x="1278" y="748" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#334155">↕ Enlace O4</text>
+  <text x="1278" y="772" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">DJI Mini 4 Pro</text>
+  <text x="1278" y="794" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">VPS + IR 3D</text>
+  <text x="1278" y="810" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569">Câmera Gimbal</text>
+
+  <line x1="934" y1="762" x2="958" y2="762" stroke="#1d4ed8" stroke-width="2" marker-start="url(#a-blue)" marker-end="url(#a-blue)"/>
+  <line x1="1190" y1="762" x2="1212" y2="762" stroke="#334155" stroke-width="2" marker-start="url(#a-slate)" marker-end="url(#a-slate)"/>
+
+  <!-- CONEXOES VERTICAIS ENTRE CAMADAS -->
+  <line x1="690" y1="230" x2="690" y2="248" stroke="#334155" stroke-width="2" marker-end="url(#a-slate)"/>
+  <line x1="690" y1="520" x2="690" y2="544" stroke="#334155" stroke-width="2" marker-start="url(#a-slate)" marker-end="url(#a-slate)"/>
+  <line x1="349" y1="630" x2="349" y2="656" stroke="#15803d" stroke-width="2" marker-start="url(#a-green)" marker-end="url(#a-green)"/>
+  <line x1="1031" y1="630" x2="1031" y2="656" stroke="#1d4ed8" stroke-width="2" marker-start="url(#a-blue)" marker-end="url(#a-blue)"/>
+</svg>

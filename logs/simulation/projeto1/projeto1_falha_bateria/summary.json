@@ -1,0 +1,33 @@
+{
+  "project": "projeto1_familiarizacao",
+  "environment": "simulation",
+  "scenario": "projeto1_falha_bateria",
+  "seed": 303,
+  "time_scale": 50.0,
+  "reference_point": "bottom_chassis_sensor_plane_center",
+  "final_state": "FAILSAFE",
+  "success": false,
+  "failsafe_reason": "LOW_BATTERY_18.0pct",
+  "total_duration_s": 39.4,
+  "samples_recorded": 788,
+  "events_recorded": 6,
+  "metrics": {
+    "max_height_err_m": 0.0304,
+    "max_crosstrack_err_m": 0.0,
+    "closure_err_est_m": 0.0,
+    "closure_err_gt_m": null,
+    "max_final_zone_vz_mps": 0.1366,
+    "vertex_hover_durations_s": {},
+    "vertex_hover_resets": {
+      "A": 0
+    }
+  },
+  "acceptance_checks_p01_p06": {
+    "P01_P02_height_within_tol": true,
+    "P02_crosstrack_within_tol": true,
+    "P03_all_vertices_60s": false,
+    "P04_touchdown_confirmed": true,
+    "P04_P05_soft_landing_vz": true,
+    "P05_closure_est_within_tol": true
+  }
+}

@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="760" viewBox="0 0 1280 760">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803d"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#b91c1c"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="760" fill="#f8fafc"/>
+
+  <!-- Cabecalho -->
+  <rect x="0" y="0" width="1280" height="58" fill="#0f172a"/>
+  <text x="28" y="28" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">
+    PSI3442 (P2) — Diagrama SysML 2.0 — Nível 0: Contexto, Fronteira, Fluxos e Requisitos
+  </text>
+  <text x="28" y="47" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#cbd5e1">
+    Pacote: Nivel0_Contexto | Sistema de Interesse (SOI): SistemaAutonomoRiscoBaloeiro | Aeronave: DJI Mini 4 Pro (Indoor, sem GNSS)
+  </text>
+
+  <!-- COLUNA ESQUERDA: ATORES EXTERNOS -->
+  <!-- Operador Humano -->
+  <rect x="28" y="88" width="272" height="142" rx="8" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="28" y="88" width="272" height="34" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="164" y="109" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e3a8a">
+    «actor» OperadorHumano
+  </text>
+  <text x="42" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Inicia / interrompe missão (START / ABORT)</text>
+  <text x="42" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Fornece arquivo ConfiguracaoMissao</text>
+  <text x="42" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Acompanha painel de status e logs (R08)</text>
+  <text x="42" y="199" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">• Mantém override manual no RC-N2</text>
+  <text x="42" y="217" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#64748b">(Não pilota continuamente a tarefa — R03)</text>
+
+  <!-- Fonte de Energia -->
+  <rect x="28" y="262" width="272" height="122" rx="8" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
+  <rect x="28" y="262" width="272" height="34" rx="8" fill="#ffedd5" stroke="#c2410c" stroke-width="2"/>
+  <text x="164" y="283" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#9a3412">
+    «actor» FonteEnergiaBateria
+  </text>
+  <text x="42" y="316" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Bateria Li-Po Inteligente Mini 4 Pro</text>
+  <text x="42" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Baterias do RC-N2, Android e Notebook</text>
+  <text x="42" y="354" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#9a3412">• Limites: decolagem ≥ 35% | failsafe ≤ 20%</text>
+  <text x="42" y="372" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#64748b">Fluxo de energia elétrica (V, A, % carga)</text>
+
+  <!-- Ambiente de Simulacao -->
+  <rect x="28" y="416" width="272" height="148" rx="8" fill="#fffbeb" stroke="#b45309" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="28" y="416" width="272" height="34" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="164" y="437" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#92400e">
+    «testEnv» AmbienteSimulacao3D
+  </text>
+  <text x="42" y="470" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Ambiente de teste opcional (pré-voo real)</text>
+  <text x="42" y="489" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Dinâmica 3D, ruído VPS, 1 dm IR, atraso 80 ms</text>
+  <text x="42" y="508" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Injeção de falhas e semente fixa (R09)</text>
+  <text x="42" y="527" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#92400e">• Resultados e escala separados do voo real</text>
+  <text x="42" y="546" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#64748b">(Não substitui demonstração física — Seção 2)</text>
+
+  <!-- CENTRO: SISTEMA DE INTERESSE (SOI) -->
+  <rect x="422" y="88" width="436" height="476" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="3"/>
+  <rect x="422" y="88" width="436" height="46" rx="10" fill="#1e3a8a" stroke="#0f172a" stroke-width="2"/>
+  <text x="640" y="108" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#bfdbfe">
+    «system of interest / part»
+  </text>
+  <text x="640" y="126" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="bold" fill="#ffffff">
+    soi : SistemaAutonomoRiscoBaloeiro
+  </text>
+
+  <!-- Compartimento Atributos -->
+  <line x1="422" y1="134" x2="858" y2="134" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="438" y="155" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">Atributos de Fronteira (DJI Mini 4 Pro)</text>
+  <text x="438" y="175" font-family="Consolas, monospace" font-size="11.5" fill="#0f172a">modeloAeronave      = "DJI Mini 4 Pro"</text>
+  <text x="438" y="193" font-family="Consolas, monospace" font-size="11.5" fill="#0f172a">dimensoesComHelices = 298 x 373 x 101 mm</text>
+  <text x="438" y="211" font-family="Consolas, monospace" font-size="11.5" fill="#0f172a">massaDecolagem      &lt; 0.249 kg (bateria padrao)</text>
+  <text x="438" y="229" font-family="Consolas, monospace" font-size="11.5" fill="#0f172a">pontoRefGeometrico  = "bottom_chassis_sensor_plane"</text>
+  <text x="438" y="247" font-family="Consolas, monospace" font-size="11.5" fill="#b91c1c">usaGnssIndoor       = false  (RTH GNSS desabilitado)</text>
+
+  <!-- Compartimento Funcao Global -->
+  <rect x="442" y="266" width="396" height="128" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="640" y="287" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1d4ed8">
+    «action» ExecutarMissoesAutonomasIndoor
+  </text>
+  <text x="456" y="308" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">
+    <tspan font-weight="bold">Projeto 1 (Familiarização):</tspan> decolar a 1,80 m, executar quadrado
+  </text>
+  <text x="456" y="325" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">
+    de 1,50 m com 4× 60 s contínuos (reinício se violar P05) e pouso suave.
+  </text>
+  <text x="456" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">
+    <tspan font-weight="bold">Projeto 2 (Balões):</tspan> detectar cores-alvo por câmera, aproximar a
+  </text>
+  <text x="456" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">
+    0 &lt; d ≤ 5 cm (envelope hélices) por ≥ 60 s contínuos sem colisão.
+  </text>
+  <text x="456" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">
+    Malha fechada real: imagem → percepção → decisão → comando → movimento
+  </text>
+
+  <!-- Compartimento Elementos Internos (Caixa Preta / Visao Geral) -->
+  <rect x="442" y="410" width="396" height="136" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="640" y="430" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#334155">
+    Elementos contidos na fronteira do SOI (abertos no Nível 1)
+  </text>
+  <text x="456" y="452" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a">1. Estação do Operador (painel de supervisão e logs)</text>
+  <text x="456" y="472" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a">2. Aplicação de Missão Python (núcleo reutilizável P1 + P2)</text>
+  <text x="456" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a">3. Adaptador Android MSDK v5 (arm64-v8a + watchdog local)</text>
+  <text x="456" y="512" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a">4. Controle Remoto DJI RC-N2 / RC-N3 (USB AOA + Enlace O4)</text>
+  <text x="456" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#0f172a">5. Aeronave DJI Mini 4 Pro (controlador de voo fechado)</text>
+
+  <!-- Portas na borda do SOI -->
+  <rect x="414" y="148" width="16" height="16" fill="#2563eb" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="414" y="315" width="16" height="16" fill="#ea580c" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="414" y="482" width="16" height="16" fill="#d97706" stroke="#0f172a" stroke-width="1.5"/>
+  <rect x="850" y="212" width="16" height="16" fill="#16a34a" stroke="#0f172a" stroke-width="1.5"/>
+
+  <!-- COLUNA DIREITA: AMBIENTE E VALIDACAO -->
+  <!-- Ambiente Fisico Sala de Aula -->
+  <rect x="980" y="88" width="272" height="248" rx="8" fill="#ffffff" stroke="#15803d" stroke-width="2"/>
+  <rect x="980" y="88" width="272" height="34" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="1116" y="109" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#166534">
+    «env» AmbienteFisicoSalaDeAula
+  </text>
+  <text x="994" y="142" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Piso com textura (referência VPS e IR)</text>
+  <text x="994" y="162" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Paredes, teto (~3,0 m) e mobiliário</text>
+  <text x="994" y="182" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Balões de cores-alvo e cores não alvo</text>
+  <text x="994" y="202" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Iluminação ambiente e possíveis oclusões</text>
+  <text x="994" y="222" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Correntes de ar internas (perturbações)</text>
+  <text x="994" y="246" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#b91c1c">• possuiGnssConfiavel = false</text>
+  <text x="994" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">Interferência magnética em estruturas</text>
+  <text x="994" y="285" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#475569">metálicas → yaw mantido fixo em P1.</text>
+  <text x="994" y="316" font-family="Consolas, monospace" font-size="10.5" fill="#166534">Geofence padrão: X,Y∈[-0.6;2.1] Z≤2.4m</text>
+
+  <!-- Sistema de Validacao Independente -->
+  <rect x="980" y="392" width="272" height="172" rx="8" fill="#fef2f2" stroke="#b91c1c" stroke-width="2" stroke-dasharray="6,4"/>
+  <rect x="980" y="392" width="272" height="34" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="1116" y="413" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#991b1b">
+    «eval» ValidacaoIndependente
+  </text>
+  <text x="994" y="446" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Trena / marcação física no piso (P1)</text>
+  <text x="994" y="465" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Câmera externa calibrada / régua (P2)</text>
+  <text x="994" y="484" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Mede fechamento real e faixa 5 cm</text>
+  <text x="994" y="508" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#b91c1c">REGRA R05: Isolada do SOI!</text>
+  <text x="994" y="527" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7f1d1d">Medições externas NUNCA alimentam</text>
+  <text x="994" y="544" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#7f1d1d">o detector, estimador ou controlador.</text>
+
+  <!-- SETAS DE FLUXO ENTRE COLUNAS -->
+  <!-- Operador <-> SOI -->
+  <line x1="300" y1="142" x2="412" y2="142" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="356" y="135" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1d4ed8">Comando + Config</text>
+  <line x1="412" y1="176" x2="302" y2="176" stroke="#1d4ed8" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="356" y="192" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#1d4ed8">Status + Logs</text>
+
+  <!-- Energia -> SOI -->
+  <line x1="300" y1="323" x2="412" y2="323" stroke="#c2410c" stroke-width="2.2" marker-end="url(#arrow-orange)"/>
+  <text x="356" y="314" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="bold" fill="#c2410c">Energia Elétrica</text>
+
+  <!-- Simulador <-> SOI -->
+  <line x1="300" y1="490" x2="412" y2="490" stroke="#b45309" stroke-width="2" stroke-dasharray="5,3" marker-start="url(#arrow-amber)" marker-end="url(#arrow-amber)"/>
+  <text x="356" y="481" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#92400e">Simulação 3D</text>
+  <text x="356" y="507" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#92400e">(via DroneAdapter)</text>
+
+  <!-- SOI <-> Ambiente Fisico -->
+  <line x1="978" y1="196" x2="868" y2="196" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="923" y="187" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#15803d">Cena + Piso/Ar</text>
+  <line x1="868" y1="242" x2="978" y2="242" stroke="#15803d" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="923" y="258" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#15803d">Empuxo / Voo 3D</text>
+
+  <!-- Ambiente -> Validacao Externa (apenas observacao) -->
+  <line x1="1116" y1="336" x2="1116" y2="390" stroke="#b91c1c" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-red)"/>
+  <text x="1126" y="368" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#b91c1c">Observação externa</text>
+
+  <!-- FAIXA INFERIOR: REQUISITOS DE NIVEL 0 -->
+  <rect x="28" y="592" width="602" height="146" rx="8" fill="#ffffff" stroke="#334155" stroke-width="1.8"/>
+  <rect x="28" y="592" width="602" height="28" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="329" y="611" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#0f172a">
+    «requirements» Projeto 1 — Familiarização em Quadrado (P01–P06)
+  </text>
+  <text x="42" y="640" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">P01:</tspan> Decolar verticalmente até 1,80 m e declarar ponto de referência geométrico único.</text>
+  <text x="42" y="658" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">P02:</tspan> Quadrado horizontal 1,50 m em 1,80 m: A(0;0), B(1,5;0), C(1,5;1,5), D(0;1,5).</text>
+  <text x="42" y="676" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">P03:</tspan> Pairar ≥ 60 s contínuos em A, B, C e D; retorno a A estabiliza sem 2ª espera.</text>
+  <text x="42" y="694" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">P04:</tspan> Pouso suave controlado com confirmação por telemetria e registro.</text>
+  <text x="42" y="712" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">P05/P06:</tspan> Tolerâncias prévias + reinício em violação + SysML 2.0 (0, 1, n) + logs/failsafe.</text>
+
+  <rect x="650" y="592" width="602" height="146" rx="8" fill="#ffffff" stroke="#6b21a8" stroke-width="1.8"/>
+  <rect x="650" y="592" width="602" height="28" rx="8" fill="#f3e8ff" stroke="#6b21a8" stroke-width="1.5"/>
+  <text x="951" y="611" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#581c87">
+    «requirements» Projeto 2 — Identificação e "Destruição" Virtual de Balões (R01–R09)
+  </text>
+  <text x="664" y="640" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">R01/R02:</tspan> Config de cores-alvo/cenário + percepção em voo real (FOV, iluminação, oclusão).</text>
+  <text x="664" y="658" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">R03:</tspan> Autonomia: busca, seleção, aproximação, confirmação, afastamento e próximo alvo.</text>
+  <text x="664" y="676" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">R04/R05:</tspan> 0 &lt; d ≤ 0,05 m (envelope hélices) por ≥ 60 s contínuos + incerteza (sem GT).</text>
+  <text x="664" y="694" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">R06/R07:</tspan> Evitar obstáculos/cores não alvo + tratamento de falhas indoor (sem RTH GNSS).</text>
+  <text x="664" y="712" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b"><tspan font-weight="bold">R08/R09:</tspan> Painel de observabilidade + logs exportáveis + reprodutibilidade com sementes.</text>
+</svg>
