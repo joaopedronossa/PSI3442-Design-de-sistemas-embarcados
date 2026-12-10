@@ -1,0 +1,7 @@
+{"timestamp_s": 0.0, "event_type": "MISSION_START", "state": "INIT", "message": "Início da missão projeto2_baloes (simulation)", "details": {"environment": "simulation", "time_scale": 50.0, "target_colors": ["red", "yellow"], "use_gnss_rth": false}}
+{"timestamp_s": 0.0, "event_type": "STATE_TRANSITION", "state": "TAKEOFF", "message": "INIT -> TAKEOFF: Preflight OK; decolando até 1.40 m", "details": {"from": "INIT", "to": "TAKEOFF", "reason": "Preflight OK; decolando até 1.40 m"}}
+{"timestamp_s": 4.55, "event_type": "STATE_TRANSITION", "state": "SEARCH", "message": "TAKEOFF -> SEARCH: Altura de busca 1.40 m atingida; iniciando varredura", "details": {"from": "TAKEOFF", "to": "SEARCH", "reason": "Altura de busca 1.40 m atingida; iniciando varredura"}}
+{"timestamp_s": 82.75, "event_type": "STATE_TRANSITION", "state": "SAFE_LAND", "message": "SEARCH -> SAFE_LAND: Varredura concluída sem novos alvos (concluídos=0)", "details": {"from": "SEARCH", "to": "SAFE_LAND", "reason": "Varredura concluída sem novos alvos (concluídos=0)"}}
+{"timestamp_s": 88.35, "event_type": "AUTO_LAND_TRIGGERED", "state": "SAFE_LAND", "message": "Toque final acionado", "details": {}}
+{"timestamp_s": 89.55, "event_type": "LANDING_CONFIRMED", "state": "SAFE_LAND", "message": "Pouso suave indoor confirmado por telemetria", "details": {}}
+{"timestamp_s": 89.55, "event_type": "STATE_TRANSITION", "state": "DONE", "message": "SAFE_LAND -> DONE: Missão Projeto 2 concluída", "details": {"from": "SAFE_LAND", "to": "DONE", "reason": "Missão Projeto 2 concluída"}}

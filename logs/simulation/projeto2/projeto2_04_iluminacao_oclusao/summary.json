@@ -1,0 +1,53 @@
+{
+  "project": "projeto2_baloes",
+  "environment": "simulation",
+  "scenario": "projeto2_04_iluminacao_oclusao",
+  "seed": 404,
+  "time_scale": 50.0,
+  "target_colors": [
+    "red",
+    "yellow"
+  ],
+  "non_target_colors": [
+    "blue",
+    "green"
+  ],
+  "final_state": "DONE",
+  "success": true,
+  "failsafe_reason": null,
+  "total_duration_s": 161.05,
+  "samples_recorded": 3222,
+  "events_recorded": 15,
+  "metrics": {
+    "targets_neutralized_count": 1,
+    "neutralized_targets": [
+      {
+        "track_id": "T1_RED",
+        "color": "red",
+        "start_s": 16.35,
+        "completed_s": 76.4,
+        "continuous_duration_s": 60.05,
+        "resets": 0,
+        "min_est_distance_m": 0.0312,
+        "max_est_distance_m": 0.0483,
+        "last_uncertainty_m": 0.0137,
+        "position_est_m": [
+          1.576,
+          0.15,
+          1.423
+        ]
+      }
+    ],
+    "total_hold_resets": 0,
+    "collisions_count": 0,
+    "non_target_intrusions_count": 0,
+    "geofence_violations_count": 0,
+    "target_detections_count": 802,
+    "non_target_detections_count": 0,
+    "min_ref_distance_m": 0.0248,
+    "independent_validation_uncertainty_m": 0.004,
+    "mean_estimation_error_m": 0.0005,
+    "max_estimation_error_m": 0.0131,
+    "touchdown_confirmed": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "projeto2_04_iluminacao_oclusao",
+  "description": "Cenário 4 (Seção 7): Iluminação reduzida (0,55x + ruído maior) e anteparo gerando oclusão parcial lateral do balão-alvo, validando robustez da percepção e do estimador.",
+  "seed": 404,
+  "sim_time_scale": 50.0,
+  "initial_battery_pct": 93.0,
+  "room_bounds_m": { "x_min": -1.5, "x_max": 3.8, "y_min": -1.8, "y_max": 3.0, "z_max": 2.8 },
+  "lighting": { "ambient_scale": 0.55, "noise_std": 8.0 },
+  "balloons": [
+    { "id": "B1", "color": "red", "x_m": 1.80, "y_m": 0.15, "z_m": 1.40, "radius_m": 0.12 }
+  ],
+  "obstacles": [
+    {
+      "id": "OBS_COLUNA",
+      "kind": "column",
+      "x_min": 0.90,
+      "x_max": 1.08,
+      "y_min": 0.22,
+      "y_max": 0.45,
+      "z_min": 0.0,
+      "z_max": 2.5
+    }
+  ],
+  "faults": {
+    "gusts": [],
+    "link_losses": [],
+    "battery_drops": [],
+    "detection_blackouts": []
+  },
+  "expected": {
+    "final_state": "DONE",
+    "targets_neutralized": 1,
+    "max_collisions": 0,
+    "max_non_target_intrusions": 0
+  }
+}

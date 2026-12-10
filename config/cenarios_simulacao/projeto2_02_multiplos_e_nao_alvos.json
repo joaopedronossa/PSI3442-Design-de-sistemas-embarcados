@@ -1,0 +1,28 @@
+{
+  "name": "projeto2_02_multiplos_e_nao_alvos",
+  "description": "Cenário 2 (Seção 7): Múltiplos balões-alvo (vermelho e amarelo) e cores não alvo (azul e verde), validando discriminação, zero aproximação indevida e ausência de contagem duplicada.",
+  "seed": 202,
+  "sim_time_scale": 50.0,
+  "initial_battery_pct": 96.0,
+  "room_bounds_m": { "x_min": -1.5, "x_max": 3.8, "y_min": -1.8, "y_max": 3.0, "z_max": 2.8 },
+  "lighting": { "ambient_scale": 1.0, "noise_std": 3.0 },
+  "balloons": [
+    { "id": "B1", "color": "red", "x_m": 1.60, "y_m": -0.25, "z_m": 1.40, "radius_m": 0.12, "sway_amp_xy_m": 0.015, "sway_freq_hz": 0.07 },
+    { "id": "B2", "color": "blue", "x_m": 1.15, "y_m": 0.75, "z_m": 1.40, "radius_m": 0.12 },
+    { "id": "B3", "color": "yellow", "x_m": 2.15, "y_m": 1.10, "z_m": 1.45, "radius_m": 0.12, "sway_amp_xy_m": 0.015, "sway_freq_hz": 0.06 },
+    { "id": "B4", "color": "green", "x_m": 0.25, "y_m": -0.85, "z_m": 1.40, "radius_m": 0.12 }
+  ],
+  "obstacles": [],
+  "faults": {
+    "gusts": [],
+    "link_losses": [],
+    "battery_drops": [],
+    "detection_blackouts": []
+  },
+  "expected": {
+    "final_state": "DONE",
+    "targets_neutralized": 2,
+    "max_collisions": 0,
+    "max_non_target_intrusions": 0
+  }
+}

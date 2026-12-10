@@ -1,0 +1,26 @@
+{
+  "name": "projeto2_03_ausencia_alvos",
+  "description": "Cenário 3 (Seção 7): Ausência de balões de cor-alvo (apenas cores não alvo presentes), validando varredura completa, zero falsos positivos e encerramento seguro em sala.",
+  "seed": 303,
+  "sim_time_scale": 50.0,
+  "initial_battery_pct": 92.0,
+  "room_bounds_m": { "x_min": -1.5, "x_max": 3.8, "y_min": -1.8, "y_max": 3.0, "z_max": 2.8 },
+  "lighting": { "ambient_scale": 1.0, "noise_std": 3.0 },
+  "balloons": [
+    { "id": "B_NT1", "color": "blue", "x_m": 1.55, "y_m": 0.20, "z_m": 1.40, "radius_m": 0.12 },
+    { "id": "B_NT2", "color": "green", "x_m": 0.80, "y_m": 1.45, "z_m": 1.40, "radius_m": 0.12 }
+  ],
+  "obstacles": [],
+  "faults": {
+    "gusts": [],
+    "link_losses": [],
+    "battery_drops": [],
+    "detection_blackouts": []
+  },
+  "expected": {
+    "final_state": "DONE",
+    "targets_neutralized": 0,
+    "max_collisions": 0,
+    "max_non_target_intrusions": 0
+  }
+}

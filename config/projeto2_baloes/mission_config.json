@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0.0",
+  "project": "projeto2_baloes",
+  "description": "Configuração da missão autônoma de identificação e destruição virtual de balões (R01-R09) para DJI Mini 4 Pro em sala de aula.",
+  "aircraft": {
+    "model": "DJI Mini 4 Pro",
+    "mass_kg": 0.249,
+    "reference_point": {
+      "name": "bottom_chassis_sensor_plane_center",
+      "floor_to_reference_resting_offset_m": 0.025
+    },
+    "propeller_envelope_body_m": {
+      "half_length_x_m": 0.149,
+      "half_width_y_m": 0.1865,
+      "below_ref_z_m": 0.025,
+      "above_ref_z_m": 0.076,
+      "description": "Envelope externo físico do Mini 4 Pro desdobrado com hélices (298 x 373 x 101 mm) usado no cálculo de distância d (R04)."
+    },
+    "camera_model": {
+      "width_px": 320,
+      "height_px": 180,
+      "real_stream_width_px": 640,
+      "real_stream_height_px": 360,
+      "hfov_deg": 74.4,
+      "vfov_deg": 46.2,
+      "mount_offset_body_m": [0.085, 0.0, 0.020],
+      "target_fps": 10,
+      "jpeg_quality": 70,
+      "notes": "Mini 4 Pro câmera frontal wide oficial (DFOV 82,1° em 16:9 => HFOV 74,4°, VFOV 46,2°). Em simulação usa 320x180 a 10 Hz com mesmo FOV preservando a geometria angular."
+    }
+  },
+  "targets": {
+    "target_colors": ["red", "yellow"],
+    "non_target_colors": ["blue", "green"],
+    "nominal_balloon_diameter_m": 0.24,
+    "balloon_diameter_std_m": 0.010,
+    "balloon_motion_hypothesis": "Bexigas presas por fio/suporte em sala de aula, podendo oscilar lentamente (até ~0,05 m de amplitude) por correntes de ar ou downwash das hélices.",
+    "color_hsv_profiles": {
+      "red": {
+        "h_ranges_deg": [[0.0, 14.0], [344.0, 360.0]],
+        "s_min": 0.42,
+        "v_min": 0.18
+      },
+      "yellow": {
+        "h_ranges_deg": [[42.0, 72.0]],
+        "s_min": 0.40,
+        "v_min": 0.24
+      },
+      "green": {
+        "h_ranges_deg": [[90.0, 160.0]],
+        "s_min": 0.35,
+        "v_min": 0.18
+      },
+      "blue": {
+        "h_ranges_deg": [[195.0, 255.0]],
+        "s_min": 0.38,
+        "v_min": 0.18
+      }
+    }
+  },
+  "acceptance_criteria_r04_r06": {
+    "hold_min_distance_m": 0.0,
+    "hold_max_distance_m": 0.05,
+    "target_hold_setpoint_m": 0.034,
+    "hold_duration_s": 60.0,
+    "reset_hold_timer_on_violation": true,
+    "obstacle_clearance_margin_m": 0.30,
+    "non_target_clearance_margin_m": 0.35,
+    "wall_clearance_margin_m": 0.35,
+    "pixel_seg_uncertainty_px": 1.8,
+    "pose_uncertainty_m": 0.010,
+    "independent_validation_uncertainty_m": 0.004
+  },
+  "search_and_approach": {
+    "search_altitude_m": 1.40,
+    "search_yaw_rate_degps": 24.0,
+    "search_waypoints_xy": [
+      [0.0, 0.0],
+      [0.9, 0.0],
+      [0.9, 1.0],
+      [0.0, 1.0]
+    ],
+    "retreat_distance_m": 0.60,
+    "approach_speed_far_mps": 0.30,
+    "approach_speed_near_mps": 0.12,
+    "approach_speed_fine_mps": 0.06,
+    "near_zone_m": 0.45,
+    "fine_zone_m": 0.15,
+    "dedup_association_radius_m": 0.65,
+    "recovery_timeout_s": 8.0,
+    "max_search_sweeps": 1
+  },
+  "control": {
+    "loop_rate_hz": 20.0,
+    "cruise_speed_xy_mps": 0.32,
+    "max_speed_xy_mps": 0.40,
+    "max_accel_xy_mps2": 0.25,
+    "ascent_speed_z_mps": 0.35,
+    "descent_speed_stage1_mps": 0.28,
+    "descent_stage1_end_z_m": 0.45,
+    "descent_speed_stage2_mps": 0.12,
+    "auto_land_trigger_z_m": 0.18,
+    "max_yaw_rate_degps": 25.0,
+    "hover_deadband_xy_m": 0.008,
+    "hover_deadband_z_m": 0.010,
+    "gains": {
+      "kp_xy": 1.05,
+      "kd_xy": 0.22,
+      "kp_z": 1.15,
+      "ki_z": 0.10,
+      "kd_z": 0.12,
+      "kp_yaw": 1.35
+    }
+  },
+  "safety_and_geofence": {
+    "geofence_m": {
+      "x_min": -1.20,
+      "x_max": 3.40,
+      "y_min": -1.50,
+      "y_max": 2.80,
+      "z_min": -0.05,
+      "z_max": 2.45
+    },
+    "min_battery_takeoff_pct": 35,
+    "failsafe_battery_land_pct": 20,
+    "telemetry_timeout_s": 0.40,
+    "link_loss_land_grace_s": 2.0,
+    "takeoff_timeout_s": 20.0,
+    "leg_timeout_s": 30.0,
+    "vertex_total_timeout_s": 180.0,
+    "landing_timeout_s": 25.0,
+    "max_mission_duration_s": 420.0,
+    "use_gnss_rth": false
+  },
+  "logging": {
+    "rate_hz": 20.0,
+    "real_flight_dir": "logs/real_flight/projeto2",
+    "simulation_dir": "logs/simulation/projeto2"
+  }
+}

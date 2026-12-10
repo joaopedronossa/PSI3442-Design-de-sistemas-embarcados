@@ -252,17 +252,21 @@ package NivelN_Implementacao {
 
     part def Mod_BalloonPerceptionP2 {
         attribute arquivo : String = "src/mission_core/perception/balloon_detector.py";
-        attribute statusImplementacao : String = "PLANEJADO_PROJETO_2";
+        attribute statusImplementacao : String = "IMPLEMENTADO_E_TESTADO";
     }
 
     part def Mod_BalloonDistanceEstimatorP2 {
         attribute arquivo : String = "src/mission_core/estimation/distance_estimator.py";
-        attribute statusImplementacao : String = "PLANEJADO_PROJETO_2";
+        attribute statusImplementacao : String = "IMPLEMENTADO_E_TESTADO";
     }
 
     part def Mod_BalloonMissionP2 {
         attribute arquivo : String = "src/projects/projeto2_baloes/run_balloon_mission.py";
-        attribute statusImplementacao : String = "PLANEJADO_PROJETO_2";
+        attribute planejadorArquivo : String = "src/mission_core/planning/balloon_planner.py";
+        attribute supervisorArquivo : String = "src/mission_core/supervision/balloon_supervisor.py";
+        attribute dashboardArquivo : String = "src/mission_core/telemetry_ui/live_dashboard.py";
+        attribute simuladorArquivo : String = "src/simulator/balloon_world.py";
+        attribute statusImplementacao : String = "IMPLEMENTADO_E_TESTADO_7_CENARIOS";
     }
 
     // =========================================================================

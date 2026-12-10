@@ -1,0 +1,36 @@
+{
+  "project": "projeto2_baloes",
+  "environment": "simulation",
+  "scenario": "projeto2_03_ausencia_alvos",
+  "seed": 303,
+  "time_scale": 50.0,
+  "target_colors": [
+    "red",
+    "yellow"
+  ],
+  "non_target_colors": [
+    "blue",
+    "green"
+  ],
+  "final_state": "DONE",
+  "success": true,
+  "failsafe_reason": null,
+  "total_duration_s": 89.55,
+  "samples_recorded": 1792,
+  "events_recorded": 7,
+  "metrics": {
+    "targets_neutralized_count": 0,
+    "neutralized_targets": [],
+    "total_hold_resets": 0,
+    "collisions_count": 0,
+    "non_target_intrusions_count": 0,
+    "geofence_violations_count": 0,
+    "target_detections_count": 0,
+    "non_target_detections_count": 367,
+    "min_ref_distance_m": null,
+    "independent_validation_uncertainty_m": 0.004,
+    "mean_estimation_error_m": null,
+    "max_estimation_error_m": null,
+    "touchdown_confirmed": true
+  }
+}

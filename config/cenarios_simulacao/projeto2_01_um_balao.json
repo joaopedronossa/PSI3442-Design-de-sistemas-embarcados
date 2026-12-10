@@ -1,0 +1,34 @@
+{
+  "name": "projeto2_01_um_balao",
+  "description": "Cenário 1 (Seção 7): Um único balão-alvo vermelho com leve oscilação no ar, validando busca, aproximação 0 < d <= 0,05 m, rastreio relativo por >= 60 s contínuos e pouso suave.",
+  "seed": 101,
+  "sim_time_scale": 50.0,
+  "initial_battery_pct": 94.0,
+  "room_bounds_m": { "x_min": -1.5, "x_max": 3.8, "y_min": -1.8, "y_max": 3.0, "z_max": 2.8 },
+  "lighting": { "ambient_scale": 1.0, "noise_std": 3.0 },
+  "balloons": [
+    {
+      "id": "B1",
+      "color": "red",
+      "x_m": 1.65,
+      "y_m": 0.10,
+      "z_m": 1.45,
+      "radius_m": 0.12,
+      "sway_amp_xy_m": 0.025,
+      "sway_freq_hz": 0.08
+    }
+  ],
+  "obstacles": [],
+  "faults": {
+    "gusts": [],
+    "link_losses": [],
+    "battery_drops": [],
+    "detection_blackouts": []
+  },
+  "expected": {
+    "final_state": "DONE",
+    "targets_neutralized": 1,
+    "max_collisions": 0,
+    "max_non_target_intrusions": 0
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "project": "projeto2_baloes",
+  "environment": "simulation",
+  "scenario": "projeto2_07_falha_link_ou_timeout",
+  "seed": 707,
+  "time_scale": 50.0,
+  "target_colors": [
+    "red",
+    "yellow"
+  ],
+  "non_target_colors": [
+    "blue",
+    "green"
+  ],
+  "final_state": "FAILSAFE",
+  "success": false,
+  "failsafe_reason": "TELEMETRY_LINK_TIMEOUT",
+  "total_duration_s": 35.5,
+  "samples_recorded": 710,
+  "events_recorded": 13,
+  "metrics": {
+    "targets_neutralized_count": 0,
+    "neutralized_targets": [],
+    "total_hold_resets": 1,
+    "collisions_count": 0,
+    "non_target_intrusions_count": 0,
+    "geofence_violations_count": 0,
+    "target_detections_count": 153,
+    "non_target_detections_count": 0,
+    "min_ref_distance_m": 0.0215,
+    "independent_validation_uncertainty_m": 0.004,
+    "mean_estimation_error_m": 0.0013,
+    "max_estimation_error_m": 0.0135,
+    "touchdown_confirmed": true
+  }
+}
