@@ -179,6 +179,10 @@ class DjiControllerBridge(
             override fun onRemoteServerStateUpdated(serverState: ServerState?) {
                 // Aplicável apenas em modo plugin DJI Pilot; não usado com RC-N2 standalone
             }
+
+            override fun onRemoteServerCompatibleError(error: IDJIError?) {
+                // Aplicável apenas em modo plugin DJI Pilot; não usado com RC-N2 standalone
+            }
         })
 
         // Loop fixo de 20 Hz: watchdog + Virtual Stick + publicação de telemetria
