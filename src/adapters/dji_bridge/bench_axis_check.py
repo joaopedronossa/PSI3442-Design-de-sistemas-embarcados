@@ -17,6 +17,12 @@ import argparse
 import sys
 
 from src.adapters.common.types import VelocityCommand
+from src.adapters.dji_bridge.calibration_store import (
+    DEFAULT_HW_CAL_PATH,
+    DjiHardwareCalibration,
+    load_hardware_calibration,
+    save_hardware_calibration,
+)
 from src.adapters.dji_bridge.dji_adapter import DjiBridgeAdapter, DjiBridgeConfig
 from src.adapters.dji_bridge.protocol import AxisMapping, DEFAULT_BRIDGE_PORT
 
@@ -47,33 +53,80 @@ def _run_pulse(
 
 
 def main(argv: list[str] | None = None) -> int:
+    saved = load_hardware_calibration(DEFAULT_HW_CAL_PATH)
     parser = argparse.ArgumentParser(
         description="Validação de bancada (telemetria e convenção de eixos) com RC-N2 + Android MSDK v5."
     )
-    parser.add_argument("--host", required=True, help="IP do celular Android na rede Wi-Fi local")
-    parser.add_argument("--port", type=int, default=DEFAULT_BRIDGE_PORT, help="Porta WebSocket (padrão 8765)")
+    parser.add_argument(
+        "--host",
+        default=saved.host if saved else None,
+        help="IP do celular Android na rede Wi-Fi local",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=saved.port if saved else DEFAULT_BRIDGE_PORT,
+        help="Porta WebSocket (padrão 8765)",
+    )
     parser.add_argument("--token", default="", help="Token opcional de autenticação")
     parser.add_argument("--monitor-only", action="store_true", help="Apenas exibe telemetria ao vivo (sem voo)")
     parser.add_argument("--allow-flight", action="store_true", help="Autoriza decolagem e micro-pulsos a 0,10 m/s")
     parser.add_argument("--speed", type=float, default=0.10, help="Velocidade de teste em m/s (máx. 0,15)")
-    parser.add_argument("--swap-pitch-roll", action="store_true", help="Inverte pitch/roll no mapeamento Android")
-    parser.add_argument("--forward-sign", type=float, default=1.0, choices=[-1.0, 1.0])
-    parser.add_argument("--lateral-sign", type=float, default=-1.0, choices=[-1.0, 1.0])
-    parser.add_argument("--yaw-sign", type=float, default=-1.0, choices=[-1.0, 1.0])
+    parser.add_argument(
+        "--swap-pitch-roll",
+        action="store_true",
+        default=saved.axis_mapping.swap_pitch_roll if saved else False,
+        help="Inverte pitch/roll no mapeamento Android",
+    )
+    parser.add_argument(
+        "--forward-sign",
+        type=float,
+        default=saved.axis_mapping.forward_sign if saved else 1.0,
+        choices=[-1.0, 1.0],
+    )
+    parser.add_argument(
+        "--lateral-sign",
+        type=float,
+        default=saved.axis_mapping.lateral_sign if saved else -1.0,
+        choices=[-1.0, 1.0],
+    )
+    parser.add_argument(
+        "--yaw-sign",
+        type=float,
+        default=saved.axis_mapping.yaw_sign if saved else -1.0,
+        choices=[-1.0, 1.0],
+    )
+    parser.add_argument(
+        "--save-axes",
+        action="store_true",
+        help="Salva IP e mapeamento de eixos em config/dji_hardware_calibration.json para uso automático em P1 e P2",
+    )
     args = parser.parse_args(argv)
+
+    if not args.host:
+        print("Informe --host <IP_DO_CELULAR>.", file=sys.stderr)
+        return 2
+
+    axis_mapping = AxisMapping(
+        forward_sign=args.forward_sign,
+        lateral_sign=args.lateral_sign,
+        vertical_sign=1.0,
+        yaw_sign=args.yaw_sign,
+        swap_pitch_roll=args.swap_pitch_roll,
+    )
+    if args.save_axes:
+        cal_path = save_hardware_calibration(
+            DjiHardwareCalibration(host=args.host, port=args.port, axis_mapping=axis_mapping),
+            DEFAULT_HW_CAL_PATH,
+        )
+        print(f"Calibração de hardware salva em {cal_path}: {axis_mapping.to_dict()}")
 
     test_speed = min(max(0.05, args.speed), 0.15)
     cfg = DjiBridgeConfig(
         host=args.host,
         port=args.port,
         auth_token=args.token,
-        axis_mapping=AxisMapping(
-            forward_sign=args.forward_sign,
-            lateral_sign=args.lateral_sign,
-            vertical_sign=1.0,
-            yaw_sign=args.yaw_sign,
-            swap_pitch_roll=args.swap_pitch_roll,
-        ),
+        axis_mapping=axis_mapping,
     )
     adapter = DjiBridgeAdapter(cfg)
 

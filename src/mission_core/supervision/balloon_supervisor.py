@@ -94,6 +94,7 @@ class BalloonMissionSupervisor:
         static_obstacles: tuple[StaticObstacleBox, ...] = (),
         dashboard: LiveMissionDashboard | None = None,
         scenario_for_report: BalloonScenarioConfig | None = None,
+        auto_diameter_enabled: bool = False,
     ) -> None:
         self.config = config
         self.adapter = adapter
@@ -110,7 +111,10 @@ class BalloonMissionSupervisor:
             color_profiles=config.color_profiles,
             target_colors=config.target_colors,
         )
-        self.dist_estimator = BalloonDistanceEstimator(config=config)
+        self.dist_estimator = BalloonDistanceEstimator(
+            config=config,
+            auto_diameter_enabled=auto_diameter_enabled,
+        )
         self.planner = BalloonMissionPlanner(config=config, static_obstacles=static_obstacles)
 
         self.state: BalloonMissionState = BalloonMissionState.INIT
@@ -385,6 +389,19 @@ class BalloonMissionSupervisor:
                 )
                 active_obs: EstimatedBalloonObservation | None = None
                 for tr, obs in matched_obs:
+                    if tr.estimated_diameter_m is not None and not tr.diameter_calibrated_logged:
+                        tr.diameter_calibrated_logged = True
+                        self._emit_event(
+                            t_now,
+                            "BALLOON_DIAMETER_CALIBRATED",
+                            f"Diâmetro de {tr.track_id} auto-calibrado por paralaxe: "
+                            f"{tr.estimated_diameter_m:.3f} m (nominal={self.config.nominal_balloon_diameter_m:.3f} m)",
+                            {
+                                "track_id": tr.track_id,
+                                "estimated_diameter_m": round(tr.estimated_diameter_m, 4),
+                                "nominal_diameter_m": self.config.nominal_balloon_diameter_m,
+                            },
+                        )
                     if active_track is not None and tr.track_id == active_track.track_id:
                         active_obs = obs
                         break
@@ -508,6 +525,7 @@ class BalloonMissionSupervisor:
                             obs=active_obs,
                             non_targets=avoid_balloons,
                             hold_mode=False,
+                            balloon_diameter_m=active_track.estimated_diameter_m,
                         )
                         self._send_cmd(cmd)
 
@@ -567,6 +585,7 @@ class BalloonMissionSupervisor:
                             obs=active_obs,
                             non_targets=avoid_balloons,
                             hold_mode=True,
+                            balloon_diameter_m=active_track.estimated_diameter_m,
                         )
                         self._send_cmd(cmd)
 

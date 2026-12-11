@@ -16,6 +16,12 @@ from datetime import datetime
 from pathlib import Path
 
 from src.adapters.common.balloon_config import load_balloon_mission_config
+from src.adapters.dji_bridge.calibration_store import (
+    DEFAULT_CLASSROOM_CAL_PATH,
+    DEFAULT_HW_CAL_PATH,
+    apply_classroom_overrides,
+    load_hardware_calibration,
+)
 from src.adapters.dji_bridge.dji_adapter import DjiBridgeAdapter, DjiBridgeConfig
 from src.adapters.dji_bridge.protocol import AxisMapping, DEFAULT_BRIDGE_PORT
 from src.adapters.sim_bridge.balloon_sim_adapter import BalloonSimAdapter
@@ -41,8 +47,18 @@ def run_balloon_simulation(
     realtime: bool = False,
     live_console: bool = False,
     dashboard_port: int | None = None,
+    auto_diameter: bool = False,
+    target_colors_override: tuple[str, ...] | None = None,
+    balloon_diameter_override_m: float | None = None,
 ) -> BalloonSupervisorResult:
     config = load_balloon_mission_config(mission_config_path)
+    if target_colors_override or balloon_diameter_override_m is not None:
+        config = apply_classroom_overrides(
+            config,
+            calibration_path=Path("__nonexistent_in_sim__"),
+            target_colors_override=target_colors_override,
+            balloon_diameter_override_m=balloon_diameter_override_m,
+        )
     scenario = load_balloon_scenario_config(scenario_path)
     adapter = BalloonSimAdapter(
         mission_config=config,
@@ -85,6 +101,7 @@ def run_balloon_simulation(
         static_obstacles=static_obs,
         dashboard=dashboard,
         scenario_for_report=scenario,
+        auto_diameter_enabled=auto_diameter,
     )
     return supervisor.run()
 
@@ -96,8 +113,17 @@ def run_balloon_dji_flight(
     output_base_dir: Path | None = None,
     live_console: bool = True,
     dashboard_port: int | None = 8080,
+    auto_diameter: bool = True,
+    target_colors_override: tuple[str, ...] | None = None,
+    balloon_diameter_override_m: float | None = None,
 ) -> BalloonSupervisorResult:
-    config = load_balloon_mission_config(mission_config_path)
+    base_config = load_balloon_mission_config(mission_config_path)
+    config = apply_classroom_overrides(
+        base_config,
+        calibration_path=DEFAULT_CLASSROOM_CAL_PATH,
+        target_colors_override=target_colors_override,
+        balloon_diameter_override_m=balloon_diameter_override_m,
+    )
     adapter = DjiBridgeAdapter(config=bridge_config)
 
     stamp = run_name or datetime.now().strftime("real_flight_p2_%Y%m%d_%H%M%S")
@@ -118,6 +144,7 @@ def run_balloon_dji_flight(
         logger=logger,
         static_obstacles=(),
         dashboard=dashboard,
+        auto_diameter_enabled=auto_diameter,
     )
 
     prev_handler = signal.getsignal(signal.SIGINT)
@@ -160,6 +187,8 @@ def _print_result(name: str, res: BalloonSupervisorResult) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    saved_hw = load_hardware_calibration(DEFAULT_HW_CAL_PATH)
+
     parser = argparse.ArgumentParser(
         description="Executa o Projeto 2 (identificação e destruição virtual de balões — R01 a R09)."
     )
@@ -170,17 +199,65 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--realtime", action="store_true")
     parser.add_argument("--live-console", action="store_true")
     parser.add_argument("--dashboard-port", type=int, default=None)
-    parser.add_argument("--host", default="192.168.1.100")
-    parser.add_argument("--port", type=int, default=DEFAULT_BRIDGE_PORT)
+    parser.add_argument(
+        "--target-colors",
+        nargs="+",
+        default=None,
+        help="Sobrescreve cores-alvo na hora (ex.: --target-colors red ou --target-colors blue yellow)",
+    )
+    parser.add_argument(
+        "--balloon-diameter",
+        type=float,
+        default=None,
+        help="Sobrescreve diâmetro nominal do balão em metros (ex.: 0.22); desativa auto-diâmetro salvo se desejado",
+    )
+    parser.add_argument(
+        "--auto-diameter",
+        action="store_true",
+        default=None,
+        help="Ativa estimação automática de diâmetro por paralaxe ativa (ligado por padrão em --mode dji)",
+    )
+    parser.add_argument(
+        "--no-auto-diameter",
+        action="store_true",
+        help="Desativa estimação automática de diâmetro (usa apenas valor nominal/configurado)",
+    )
+    parser.add_argument("--host", default=saved_hw.host if saved_hw else "192.168.1.100")
+    parser.add_argument("--port", type=int, default=saved_hw.port if saved_hw else DEFAULT_BRIDGE_PORT)
     parser.add_argument("--token", default="")
     parser.add_argument("--run-name", default=None)
-    parser.add_argument("--swap-pitch-roll", action="store_true")
-    parser.add_argument("--forward-sign", type=float, default=1.0, choices=[-1.0, 1.0])
-    parser.add_argument("--lateral-sign", type=float, default=-1.0, choices=[-1.0, 1.0])
-    parser.add_argument("--yaw-sign", type=float, default=-1.0, choices=[-1.0, 1.0])
+    parser.add_argument(
+        "--swap-pitch-roll",
+        action="store_true",
+        default=saved_hw.axis_mapping.swap_pitch_roll if saved_hw else False,
+    )
+    parser.add_argument(
+        "--forward-sign",
+        type=float,
+        default=saved_hw.axis_mapping.forward_sign if saved_hw else 1.0,
+        choices=[-1.0, 1.0],
+    )
+    parser.add_argument(
+        "--lateral-sign",
+        type=float,
+        default=saved_hw.axis_mapping.lateral_sign if saved_hw else -1.0,
+        choices=[-1.0, 1.0],
+    )
+    parser.add_argument(
+        "--yaw-sign",
+        type=float,
+        default=saved_hw.axis_mapping.yaw_sign if saved_hw else -1.0,
+        choices=[-1.0, 1.0],
+    )
     args = parser.parse_args(argv)
 
+    target_colors_ov = tuple(args.target_colors) if args.target_colors else None
+
     if args.mode == "dji":
+        # Em voo real, auto-diâmetro fica ATIVO por padrão (a menos que --no-auto-diameter seja passado)
+        use_auto_diam = False if args.no_auto_diameter else (
+            True if args.auto_diameter is None else bool(args.auto_diameter)
+        )
         bridge_cfg = DjiBridgeConfig(
             host=args.host,
             port=args.port,
@@ -199,9 +276,14 @@ def main(argv: list[str] | None = None) -> int:
             run_name=args.run_name,
             live_console=True,
             dashboard_port=args.dashboard_port if args.dashboard_port is not None else 8080,
+            auto_diameter=use_auto_diam,
+            target_colors_override=target_colors_ov,
+            balloon_diameter_override_m=args.balloon_diameter,
         )
         _print_result(args.run_name or "dji_real_flight_p2", res)
         return 0 if (res.success or res.failsafe_reason is not None) else 1
+
+    use_auto_diam_sim = bool(args.auto_diameter) and not args.no_auto_diameter
 
     if args.all_scenarios:
         scenarios = sorted(SCENARIOS_DIR.glob("projeto2_*.json"))
@@ -215,6 +297,9 @@ def main(argv: list[str] | None = None) -> int:
                 realtime=args.realtime,
                 live_console=args.live_console,
                 dashboard_port=args.dashboard_port,
+                auto_diameter=use_auto_diam_sim,
+                target_colors_override=target_colors_ov,
+                balloon_diameter_override_m=args.balloon_diameter,
             )
             _print_result(sc.stem, res)
         return 0
@@ -225,6 +310,9 @@ def main(argv: list[str] | None = None) -> int:
         realtime=args.realtime,
         live_console=args.live_console,
         dashboard_port=args.dashboard_port,
+        auto_diameter=use_auto_diam_sim,
+        target_colors_override=target_colors_ov,
+        balloon_diameter_override_m=args.balloon_diameter,
     )
     _print_result(args.scenario.stem, res)
     return 0 if (res.success or res.failsafe_reason is not None) else 1

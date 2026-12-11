@@ -151,17 +151,18 @@ class BalloonMissionPlanner:
         obs: EstimatedBalloonObservation,
         non_targets: list[TrackedBalloon],
         hold_mode: bool,
+        balloon_diameter_m: float | None = None,
     ) -> VelocityCommand:
         """Servo-controle visual em BODY para aproximar e manter 0 < d <= 0,05 m (R04).
 
         Quando alinhado ao nariz (+X BODY), a ponta frontal do envelope de hélices está em
-        x = +half_length_x_m. Logo, para manter folga `d_sp = 0,030 m`:
+        x = +half_length_x_m. Logo, para manter folga `d_sp = 0,034 m`:
             bx_des = half_length_x_m + r_balloon + d_sp
         """
         acc = self.config.acceptance
         s_cfg = self.config.search
         env = self.config.envelope
-        r_nom = 0.5 * self.config.nominal_balloon_diameter_m
+        r_nom = 0.5 * (balloon_diameter_m or self.config.nominal_balloon_diameter_m)
 
         bx, by, bz = obs.center_body_flu
         bx_des = env.half_length_x_m + r_nom + acc.target_hold_setpoint_m

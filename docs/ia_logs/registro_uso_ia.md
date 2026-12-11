@@ -105,6 +105,22 @@ Conforme exigência da Seção 5 do enunciado (`enunciado_p2_psi3442_v2.5.md`), 
   2. *Saturação horizontal da câmera a 3 cm (`HFOV 69°` vs. `74,4°` oficial):* com `HFOV = 69°`, uma bexiga de 24 cm a `2,8 cm` atingia as bordas esquerda/direita da imagem e mascarava a aproximação durante a oscilação. Corrigido para o FOV oficial 16:9 do Mini 4 Pro (`74,4° × 46,2°`), separação de recorte vertical vs. horizontal e proteção anticolisão em saturação.
   3. *Giro de yaw em `RECOVERY` próximo ao balão:* ao perder a detecção a `3 cm`, rotacionar no lugar fazia o canto retangular das hélices (`0,239 m`) tocar na bexiga. Corrigido com recuo preventivo suave (`~22 cm`) antes da varredura angular de recuperação.
   4. *Contorno de balões não alvo com deriva indoor do VPS:* adicionados contorno tangencial adaptativo ao vetor de velocidade, repulsão sobre balões já neutralizados e folga extra de `+0,12 m` para absorver deriva do VPS, zerando colisões e intrusões em todos os 7 cenários.
+- **Automação pré-apresentação adicionada na mesma sessão:**
+  - `src/adapters/dji_bridge/calibration_store.py` — persistência automática de `config/dji_hardware_calibration.json` (IP e `AxisMapping`) e `config/projeto2_baloes/classroom_calibration.json` (HSV da sala).
+  - Estimação automática do diâmetro real da bexiga por paralaxe ativa (`BalloonDistanceEstimator._update_parallax_diameter`, ligada por padrão em `--mode dji`), validada em teste com balão fora do nominal (`19 cm` vs. `24 cm`, 0 colisões).
+  - `src/projects/projeto2_baloes/quick_preflight.py` — assistente de pré-voo em 1 comando + auto-calibração HSV na iluminação real da sala.
+  - Flags rápidas `--target-colors`, `--balloon-diameter`, `--auto-diameter` / `--no-auto-diameter` e `--save-axes`.
+  - `docs/guia_apresentacao_voo_real.md` — roteiro passo a passo enxuto para o dia da banca.
+- **Documentação final e registro oficial DJI (mesma sessão):**
+  - Criação e ativação do app `PSI3442 Bridge` (ID `204866`, `br.usp.psi3442.djibridge`) no DJI Developer Portal, gravando a `APP_KEY` apenas em `dji_android_adapter/local.properties` (ignorado pelo `.gitignore`).
+  - `README.md` e `requirements.txt` na raiz do repositório (`R09` — instalação, versões exatas e comandos de reprodução).
+  - `docs/final/relatorio_final_psi3442_p2.md` — relatório final completo com iterações do modelo espiral, metodologia de validação independente e incerteza dos `5 cm`, tabelas de resultados dos 11 cenários simulados, matriz de rastreabilidade final, seção técnico-econômica (≤ 2 páginas) e referências.
+- **Pendências presenciais da equipe antes do envio do ZIP final no Moodle:**
+  - [ ] Preencher nomes e números USP dos integrantes no relatório final e na entrega intermediária.
+  - [ ] Compilar o APK no Android Studio, executar bancada (`bench_axis_check.py`) e os voos reais dos Projetos 1 e 2 (`logs/real_flight/`).
+  - [ ] Atualizar a Tabela 5.3 do relatório final com os resultados dos voos reais e gravar o vídeo narrado (≤ 2min30s) em `media/videos/`.
+
+
 
 
 

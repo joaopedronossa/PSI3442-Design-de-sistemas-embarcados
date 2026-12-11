@@ -16,6 +16,10 @@ from datetime import datetime
 from pathlib import Path
 
 from src.adapters.common.config_loader import load_mission_config
+from src.adapters.dji_bridge.calibration_store import (
+    DEFAULT_HW_CAL_PATH,
+    load_hardware_calibration,
+)
 from src.adapters.dji_bridge.dji_adapter import DjiBridgeAdapter, DjiBridgeConfig
 from src.adapters.dji_bridge.protocol import AxisMapping, DEFAULT_BRIDGE_PORT
 from src.adapters.sim_bridge.sim_adapter import SimAdapter
@@ -112,6 +116,8 @@ def _print_result(scenario_name: str, result: SupervisorResult) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    saved_hw = load_hardware_calibration(DEFAULT_HW_CAL_PATH)
+
     parser = argparse.ArgumentParser(
         description="Executa o Projeto 1 (quadrado de familiarização) em simulação ou drone real."
     )
@@ -145,13 +151,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument(
         "--host",
-        default="192.168.1.100",
-        help="IP do celular Android com dji_android_adapter (usado quando --mode dji)",
+        default=saved_hw.host if saved_hw else "192.168.1.100",
+        help="IP do celular Android com dji_android_adapter (carrega automaticamente do hardware_calibration.json)",
     )
     parser.add_argument(
         "--port",
         type=int,
-        default=DEFAULT_BRIDGE_PORT,
+        default=saved_hw.port if saved_hw else DEFAULT_BRIDGE_PORT,
         help="Porta WebSocket do app Android (padrão 8765)",
     )
     parser.add_argument(
@@ -167,26 +173,27 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--swap-pitch-roll",
         action="store_true",
-        help="Inverte pitch/roll no mapeamento VirtualStick (usar conforme bench_axis_check.py)",
+        default=saved_hw.axis_mapping.swap_pitch_roll if saved_hw else False,
+        help="Inverte pitch/roll no mapeamento VirtualStick (carregado automaticamente se salvo)",
     )
     parser.add_argument(
         "--forward-sign",
         type=float,
-        default=1.0,
+        default=saved_hw.axis_mapping.forward_sign if saved_hw else 1.0,
         choices=[-1.0, 1.0],
         help="Sinal do eixo +X (frente) no mapeamento VirtualStick",
     )
     parser.add_argument(
         "--lateral-sign",
         type=float,
-        default=-1.0,
+        default=saved_hw.axis_mapping.lateral_sign if saved_hw else -1.0,
         choices=[-1.0, 1.0],
         help="Sinal do eixo +Y (esquerda) no mapeamento VirtualStick",
     )
     parser.add_argument(
         "--yaw-sign",
         type=float,
-        default=-1.0,
+        default=saved_hw.axis_mapping.yaw_sign if saved_hw else -1.0,
         choices=[-1.0, 1.0],
         help="Sinal do eixo +Yaw (CCW) no mapeamento VirtualStick",
     )

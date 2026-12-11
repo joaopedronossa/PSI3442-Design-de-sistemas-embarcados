@@ -1,0 +1,7 @@
+# Dependências Python para PSI3442 (P2 — DJI Mini 4 Pro)
+# - Projeto 1 (quadrado P01-P06) e ponte DJI (src/adapters/dji_bridge): zero dependências externas (apenas stdlib).
+# - Projeto 2 (percepção HSV, câmera JPEG e simulador 3D de balões): requer numpy e Pillow.
+# Ambiente validado: Python 3.14.4, numpy==2.5.4, Pillow==13.0.0
+
+numpy>=1.26.0
+Pillow>=10.0.0

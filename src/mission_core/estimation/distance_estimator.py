@@ -13,7 +13,8 @@ Características:
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from statistics import median
 
 from src.adapters.common.balloon_config import BalloonMissionConfig, PropellerEnvelope
 from src.adapters.common.types import Pose3D
@@ -95,13 +96,23 @@ class TrackedBalloon:
     continuous_hold_s: float = 0.0
     hold_resets: int = 0
     observations_count: int = 1
+    estimated_diameter_m: float | None = None
+    diameter_calibrated_logged: bool = False
+    _parallax_samples: list[tuple[float, float, float, float, float, float, float]] = field(
+        default_factory=list, repr=False
+    )
 
 
 class BalloonDistanceEstimator:
     """Reconstrói posição 3D e distância ao envelope das hélices usando visão monocular."""
 
-    def __init__(self, config: BalloonMissionConfig) -> None:
+    def __init__(
+        self,
+        config: BalloonMissionConfig,
+        auto_diameter_enabled: bool = False,
+    ) -> None:
         self.config = config
+        self.auto_diameter_enabled = auto_diameter_enabled
         self.tracks: dict[str, TrackedBalloon] = {}
         self._next_track_num: int = 1
 
@@ -110,18 +121,99 @@ class BalloonDistanceEstimator:
         fy = (0.5 * img_h) / math.tan(math.radians(0.5 * self.config.camera.vfov_deg))
         return fx, fy
 
+    def _update_parallax_diameter(
+        self,
+        track: TrackedBalloon,
+        det: BalloonDetection,
+        pose: Pose3D,
+        yaw0_deg: float,
+    ) -> float | None:
+        """Estima o diâmetro real da bexiga via paralaxe ativa (avanço VPS + crescimento angular).
+
+        Para esfera de raio R: D = R * sqrt(1 + (2f / d_px)^2) = R * inv_sin_theta.
+        Logo, para dois instantes com deslocamento projetado Δs ao longo da linha de visada:
+            D_real = 2 * R = 2 * Δs / (inv_sin_theta_1 - inv_sin_theta_2).
+        """
+        if not self.auto_diameter_enabled or track.neutralized or not track.is_target:
+            return track.estimated_diameter_m
+        # Usa apenas amostras limpas sem recorte vertical/horizontal para calibrar escala
+        if det.partially_occluded:
+            return track.estimated_diameter_m
+        if det.bbox_y_min <= 2 or det.bbox_y_max >= (det.image_height - 3):
+            return track.estimated_diameter_m
+        if det.bbox_x_min <= 2 or det.bbox_x_max >= (det.image_width - 3):
+            return track.estimated_diameter_m
+        if det.apparent_diameter_px < 26.0 or det.apparent_diameter_px > (0.85 * det.image_height):
+            return track.estimated_diameter_m
+
+        fx, fy = self._focal_lengths_px(det.image_width, det.image_height)
+        u_off = (0.5 * det.image_width - det.cx_px) / fx
+        v_off = (0.5 * det.image_height - det.cy_px) / fy
+        if abs(u_off) > 0.28 or abs(v_off) > 0.25:
+            return track.estimated_diameter_m
+
+        norm_ray = math.sqrt(1.0 + u_off * u_off + v_off * v_off)
+        ray_bx = 1.0 / norm_ray
+        ray_by = u_off / norm_ray
+        ray_bz = v_off / norm_ray
+
+        rel_yaw_rad = math.radians(wrap_angle_deg(pose.yaw_deg - yaw0_deg))
+        c = math.cos(rel_yaw_rad)
+        s = math.sin(rel_yaw_rad)
+        ux = ray_bx * c - ray_by * s
+        uy = ray_bx * s + ray_by * c
+        uz = ray_bz
+
+        ratio = (2.0 * fx) / det.apparent_diameter_px
+        inv_sin_theta = math.sqrt(1.0 + ratio * ratio)
+
+        samples = track._parallax_samples
+        # Registra apenas se a aeronave se moveu >= 0,04 m desde a última amostra
+        if not samples or math.hypot(pose.x_m - samples[-1][0], pose.y_m - samples[-1][1]) >= 0.04:
+            samples.append((pose.x_m, pose.y_m, pose.z_m, ux, uy, uz, inv_sin_theta))
+            if len(samples) > 36:
+                del samples[0]
+
+        if len(samples) < 6:
+            return track.estimated_diameter_m
+
+        estimates: list[float] = []
+        n = len(samples)
+        for i in range(n - 1):
+            x1, y1, z1, ux1, uy1, uz1, k1 = samples[i]
+            for j in range(i + 1, n):
+                x2, y2, z2, _, _, _, k2 = samples[j]
+                delta_k = k1 - k2
+                if delta_k < 1.1:
+                    continue
+                ds = (x2 - x1) * ux1 + (y2 - y1) * uy1 + (z2 - z1) * uz1
+                if ds < 0.22:
+                    continue
+                d_est = (2.0 * ds) / delta_k
+                if 0.12 <= d_est <= 0.42:
+                    estimates.append(d_est)
+
+        if len(estimates) >= 6:
+            med_d = float(median(estimates))
+            if track.estimated_diameter_m is None:
+                track.estimated_diameter_m = med_d
+            else:
+                track.estimated_diameter_m = 0.7 * track.estimated_diameter_m + 0.3 * med_d
+        return track.estimated_diameter_m
+
     def estimate_observation(
         self,
         det: BalloonDetection,
         pose: Pose3D,
         yaw0_deg: float,
+        diameter_override_m: float | None = None,
     ) -> EstimatedBalloonObservation | None:
         """Converte uma detecção 2D em observação 3D + distância ao envelope + incerteza."""
         if det.apparent_diameter_px < 5.0:
             return None
 
         fx, fy = self._focal_lengths_px(det.image_width, det.image_height)
-        d_nom = self.config.nominal_balloon_diameter_m
+        d_nom = diameter_override_m if diameter_override_m is not None else self.config.nominal_balloon_diameter_m
         r_nom = 0.5 * d_nom
 
         # Modelo pinhole com correção de projeção de esfera:
@@ -250,6 +342,16 @@ class BalloonDistanceEstimator:
                     matched.append((best_track, obs))
                     continue
 
+                # Atualiza estimação automática de diâmetro por paralaxe ativa (se habilitada)
+                est_d = self._update_parallax_diameter(best_track, det, pose, yaw0_deg)
+                if est_d is not None:
+                    re_obs = self.estimate_observation(
+                        det, pose, yaw0_deg, diameter_override_m=est_d
+                    )
+                    if re_obs is not None:
+                        obs = re_obs
+                        wx, wy, wz = obs.center_world_enu
+
                 # Filtro exponencial responsivo para acompanhar balão em movimento lento (R04)
                 alpha = 0.55 if not obs.partially_occluded else 0.20
                 best_track.x_m += alpha * (wx - best_track.x_m)
@@ -258,7 +360,8 @@ class BalloonDistanceEstimator:
                 best_track.last_seen_s = timestamp_s
                 best_track.confidence = 0.6 * obs.confidence + 0.4 * best_track.confidence
                 best_track.observations_count += 1
-                # Recalcula distância suavizada com base na posição filtrada
+                # Recalcula distância suavizada com base na posição filtrada e diâmetro calibrado
+                r_used = 0.5 * (best_track.estimated_diameter_m or self.config.nominal_balloon_diameter_m)
                 best_track.last_surface_distance_m = envelope_to_balloon_surface_distance_m(
                     drone_x=pose.x_m,
                     drone_y=pose.y_m,
@@ -267,7 +370,7 @@ class BalloonDistanceEstimator:
                     balloon_x=best_track.x_m,
                     balloon_y=best_track.y_m,
                     balloon_z=best_track.z_m,
-                    balloon_radius_m=0.5 * self.config.nominal_balloon_diameter_m,
+                    balloon_radius_m=r_used,
                     envelope=self.config.envelope,
                 )
                 best_track.last_uncertainty_m = obs.uncertainty_m

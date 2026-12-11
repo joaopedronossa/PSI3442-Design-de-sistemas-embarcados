@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import math
+import tempfile
 import unittest
 import urllib.request
 from pathlib import Path
@@ -14,12 +15,23 @@ from PIL import Image
 
 from src.adapters.common.balloon_config import load_balloon_mission_config
 from src.adapters.common.types import Pose3D
+from src.adapters.dji_bridge.calibration_store import (
+    DjiHardwareCalibration,
+    apply_classroom_overrides,
+    load_hardware_calibration,
+    save_classroom_calibration,
+    save_hardware_calibration,
+)
+from src.adapters.dji_bridge.protocol import AxisMapping
 from src.mission_core.estimation.distance_estimator import (
     BalloonDistanceEstimator,
     envelope_to_balloon_surface_distance_m,
 )
 from src.mission_core.perception.balloon_detector import BalloonDetector
+from src.mission_core.supervision.balloon_supervisor import BalloonMissionState
 from src.mission_core.telemetry_ui.live_dashboard import LiveMissionDashboard
+from src.projects.projeto2_baloes.quick_preflight import calibrate_hsv_from_center_patch
+from src.projects.projeto2_baloes.run_balloon_mission import run_balloon_simulation
 from src.simulator.balloon_world import (
     BalloonClassroomSimulator,
     load_balloon_scenario_config,
@@ -174,6 +186,73 @@ class TestProjeto2Units(unittest.TestCase):
             self.assertEqual(data["neutralized_count"], 1)
         finally:
             dash.stop()
+
+    def test_calibration_store_and_hsv_auto_calibration(self) -> None:
+        cfg = load_balloon_mission_config(P2_CONFIG_PATH)
+        with tempfile.TemporaryDirectory() as tmp:
+            hw_path = Path(tmp) / "hw.json"
+            save_hardware_calibration(
+                DjiHardwareCalibration(
+                    host="192.168.43.1",
+                    port=8765,
+                    axis_mapping=AxisMapping(forward_sign=-1.0, swap_pitch_roll=True),
+                ),
+                path=hw_path,
+            )
+            loaded = load_hardware_calibration(hw_path)
+            self.assertIsNotNone(loaded)
+            assert loaded is not None
+            self.assertEqual(loaded.host, "192.168.43.1")
+            self.assertTrue(loaded.axis_mapping.swap_pitch_roll)
+            self.assertEqual(loaded.axis_mapping.forward_sign, -1.0)
+
+            # Simula imagem com bexiga vermelha centralizada sob iluminação mais quente
+            img = np.full((180, 320, 3), (160, 160, 160), dtype=np.uint8)
+            img[50:130, 120:200] = (210, 35, 30)
+            prof = calibrate_hsv_from_center_patch(img, "red")
+            dets = BalloonDetector({"red": prof}, ("red",)).detect(img)
+            self.assertEqual(len(dets), 1)
+            self.assertEqual(dets[0].color, "red")
+
+            cal_path = Path(tmp) / "classroom.json"
+            save_classroom_calibration({"red": prof}, nominal_balloon_diameter_m=0.22, path=cal_path)
+            ov_cfg = apply_classroom_overrides(
+                cfg,
+                calibration_path=cal_path,
+                target_colors_override=("blue",),
+            )
+            self.assertEqual(ov_cfg.target_colors, ("blue",))
+            self.assertIn("red", ov_cfg.non_target_colors)
+            self.assertAlmostEqual(ov_cfg.nominal_balloon_diameter_m, 0.22)
+
+    def test_auto_diameter_parallax_handles_non_nominal_19cm_balloon(self) -> None:
+        """Prova que auto_diameter=True descobre em voo uma bexiga menor (19 cm vs 24 cm) sem colisão."""
+        with tempfile.TemporaryDirectory() as tmp:
+            sc_path = Path(tmp) / "small_balloon_19cm.json"
+            base = json.loads((SCENARIOS_DIR / "projeto2_01_um_balao.json").read_text(encoding="utf-8"))
+            base["name"] = "small_balloon_19cm"
+            base["balloons"][0]["radius_m"] = 0.095  # 19 cm real vs 24 cm configurado!
+            base["balloons"][0]["sway_amp_xy_m"] = 0.0
+            sc_path.write_text(json.dumps(base), encoding="utf-8")
+
+            res = run_balloon_simulation(
+                P2_CONFIG_PATH,
+                sc_path,
+                output_base_dir=Path(tmp),
+                auto_diameter=True,
+            )
+            self.assertEqual(res.final_state, BalloonMissionState.DONE)
+            self.assertTrue(res.success)
+            self.assertEqual(len(res.neutralized_targets), 1)
+            self.assertEqual(res.collisions_count, 0)
+
+            events_path = Path(res.summary_path or "").parent / "events.jsonl"
+            events = [json.loads(line) for line in events_path.read_text(encoding="utf-8").splitlines()]
+            cal_events = [e for e in events if e["event_type"] == "BALLOON_DIAMETER_CALIBRATED"]
+            self.assertGreaterEqual(len(cal_events), 1)
+            est_d = float(cal_events[0]["details"]["estimated_diameter_m"])
+            # Deve convergir próximo de 0,19 m (±2,5 cm) mesmo partindo de 0,24 m nominal
+            self.assertAlmostEqual(est_d, 0.19, delta=0.025)
 
 
 if __name__ == "__main__":
