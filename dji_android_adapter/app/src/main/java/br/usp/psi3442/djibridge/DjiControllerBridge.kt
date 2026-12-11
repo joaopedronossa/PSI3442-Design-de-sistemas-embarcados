@@ -6,6 +6,7 @@ import android.graphics.Rect
 import android.graphics.YuvImage
 import android.os.SystemClock
 import android.util.Base64
+import dji.open.pilot.client.manager.ServerState
 import dji.sdk.keyvalue.key.BatteryKey
 import dji.sdk.keyvalue.key.FlightControllerKey
 import dji.sdk.keyvalue.key.KeyTools
@@ -173,6 +174,10 @@ class DjiControllerBridge(
 
             override fun onDatabaseDownloadProgress(current: Long, total: Long) {
                 // Opcional: banco FlySafe offline
+            }
+
+            override fun onRemoteServerStateUpdated(serverState: ServerState?) {
+                // Aplicável apenas em modo plugin DJI Pilot; não usado com RC-N2 standalone
             }
         })
 
