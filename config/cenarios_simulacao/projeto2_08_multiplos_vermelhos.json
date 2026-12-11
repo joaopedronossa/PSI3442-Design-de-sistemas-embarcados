@@ -1,0 +1,28 @@
+{
+  "name": "projeto2_08_multiplos_vermelhos",
+  "description": "Cenário extra: 3 balões-alvo da mesma cor (vermelho) em posições e alturas distintas + 1 balão azul não alvo, demonstrando rastreio espacial persistente (T1_RED, T2_RED, T3_RED) sem contagem duplicada e zero colisões.",
+  "seed": 808,
+  "sim_time_scale": 50.0,
+  "initial_battery_pct": 98.0,
+  "room_bounds_m": { "x_min": -1.5, "x_max": 3.8, "y_min": -1.8, "y_max": 3.0, "z_max": 2.8 },
+  "lighting": { "ambient_scale": 1.0, "noise_std": 3.0 },
+  "balloons": [
+    { "id": "B_RED1", "color": "red", "x_m": 1.55, "y_m": -0.45, "z_m": 1.40, "radius_m": 0.12, "sway_amp_xy_m": 0.015, "sway_freq_hz": 0.07 },
+    { "id": "B_RED2", "color": "red", "x_m": 2.05, "y_m": 0.85, "z_m": 1.50, "radius_m": 0.12, "sway_amp_xy_m": 0.015, "sway_freq_hz": 0.06 },
+    { "id": "B_RED3", "color": "red", "x_m": 0.25, "y_m": 1.65, "z_m": 1.35, "radius_m": 0.12, "sway_amp_xy_m": 0.015, "sway_freq_hz": 0.08 },
+    { "id": "B_BLUE1", "color": "blue", "x_m": 0.55, "y_m": -1.05, "z_m": 1.40, "radius_m": 0.12 }
+  ],
+  "obstacles": [],
+  "faults": {
+    "gusts": [],
+    "link_losses": [],
+    "battery_drops": [],
+    "detection_blackouts": []
+  },
+  "expected": {
+    "final_state": "DONE",
+    "targets_neutralized": 3,
+    "max_collisions": 0,
+    "max_non_target_intrusions": 0
+  }
+}

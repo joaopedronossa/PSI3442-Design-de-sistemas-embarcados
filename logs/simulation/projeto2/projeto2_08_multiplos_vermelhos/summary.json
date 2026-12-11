@@ -1,0 +1,85 @@
+{
+  "project": "projeto2_baloes",
+  "environment": "simulation",
+  "scenario": "projeto2_08_multiplos_vermelhos",
+  "seed": 808,
+  "time_scale": 50.0,
+  "target_colors": [
+    "red",
+    "yellow"
+  ],
+  "non_target_colors": [
+    "blue",
+    "green"
+  ],
+  "final_state": "DONE",
+  "success": true,
+  "failsafe_reason": null,
+  "total_duration_s": 300.5,
+  "samples_recorded": 6011,
+  "events_recorded": 31,
+  "metrics": {
+    "targets_neutralized_count": 3,
+    "neutralized_targets": [
+      {
+        "track_id": "T2_RED",
+        "color": "red",
+        "start_s": 11.85,
+        "completed_s": 71.9,
+        "continuous_duration_s": 60.05,
+        "resets": 0,
+        "min_est_distance_m": 0.0292,
+        "max_est_distance_m": 0.0472,
+        "last_uncertainty_m": 0.0136,
+        "position_est_m": [
+          1.564,
+          -0.474,
+          1.424
+        ]
+      },
+      {
+        "track_id": "T1_RED",
+        "color": "red",
+        "start_s": 81.45,
+        "completed_s": 141.5,
+        "continuous_duration_s": 60.05,
+        "resets": 0,
+        "min_est_distance_m": 0.0297,
+        "max_est_distance_m": 0.0499,
+        "last_uncertainty_m": 0.0136,
+        "position_est_m": [
+          2.105,
+          0.808,
+          1.518
+        ]
+      },
+      {
+        "track_id": "T3_RED",
+        "color": "red",
+        "start_s": 153.45,
+        "completed_s": 213.5,
+        "continuous_duration_s": 60.05,
+        "resets": 0,
+        "min_est_distance_m": 0.0297,
+        "max_est_distance_m": 0.0446,
+        "last_uncertainty_m": 0.0137,
+        "position_est_m": [
+          0.38,
+          1.646,
+          1.331
+        ]
+      }
+    ],
+    "total_hold_resets": 0,
+    "collisions_count": 0,
+    "non_target_intrusions_count": 0,
+    "geofence_violations_count": 0,
+    "target_detections_count": 2111,
+    "non_target_detections_count": 82,
+    "min_ref_distance_m": 0.016,
+    "independent_validation_uncertainty_m": 0.004,
+    "mean_estimation_error_m": 0.0004,
+    "max_estimation_error_m": 0.0137,
+    "touchdown_confirmed": true
+  }
+}

@@ -79,13 +79,19 @@ Logs exportados em `logs/simulation/projeto1/<cenario>/` (`telemetry.csv`, `even
 
 ### 4.3. Projeto 2 — Balões `0 < d ≤ 0,05 m` por `≥ 60 s` (Simulação)
 ```bash
-# Todos os 7 cenários obrigatórios da Seção 7
+# Todos os cenários obrigatórios da Seção 7
 python -m src.projects.projeto2_baloes.run_balloon_mission --all-scenarios
 
 # Cenário individual com painel web ao vivo em http://127.0.0.1:8080
 python -m src.projects.projeto2_baloes.run_balloon_mission --scenario config/cenarios_simulacao/projeto2_02_multiplos_e_nao_alvos.json --live-console --dashboard-port 8080
 ```
 Logs exportados em `logs/simulation/projeto2/<cenario>/` (`telemetry.csv`, `events.jsonl`, `ground_truth_eval.csv`, `summary.json`, `mission_report.svg`).
+
+### 4.4. Visualizador 3D Interativo (Replay de todos os cenários P1 e P2)
+```bash
+python -m src.simulator.viewer_3d --port 8090
+```
+Abra `http://127.0.0.1:8090` no navegador para visualizar a animação 3D offline do DJI Mini 4 Pro (envelope das hélices, trajetórias estimada vs. referência, quadrado de `1,50 m`, balões e obstáculos).
 
 ---
 
