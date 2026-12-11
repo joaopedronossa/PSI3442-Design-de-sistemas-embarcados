@@ -1,6 +1,7 @@
 # PSI3442 — Modelagem e Demonstração em Voo Real do Risco Baloeiro (DJI Mini 4 Pro)
 
-Projeto da Segunda Prova (**P2**) da disciplina **PSI3442 — Projeto de Sistemas Embarcados** (EPUSP, docente Prof. Dr. Marcelo Knörich Zuffo, enunciado Versão 2.5).
+Projeto da Segunda Prova (**P2**) da disciplina **PSI3442 — Projeto de Sistemas Embarcados** (EPUSP, docente Prof. Dr. Marcelo Knörich Zuffo, enunciado Versão 2.5).  
+**Autor:** João Pedro Nossa Silva — Nº USP: `13683070`
 
 O sistema implementa, sob uma arquitetura modular única modelada em **SysML 2.0 (níveis 0, 1 e n)**, dois projetos sequenciais para o **DJI Mini 4 Pro** com controle **DJI RC-N2 / RC-N3** (sem tela) + aplicativo Android **DJI Mobile SDK v5**:
 

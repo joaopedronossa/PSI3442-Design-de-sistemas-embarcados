@@ -5,10 +5,7 @@
 **Data da entrega intermediária:** 27/11/2026  
 **Referência do enunciado:** Versão 2.5 (15/11/2026) — [`docs/referencias/enunciado_p2_psi3442_v2.5.md`](../referencias/enunciado_p2_psi3442_v2.5.md)
 
-> **Identificação da Equipe (preencher antes do envio no Moodle):**
-> - Integrante 1: `[Nome completo]` — Nº USP: `[00000000]`
-> - Integrante 2: `[Nome completo]` — Nº USP: `[00000000]`
-> - Integrante 3: `[Nome completo]` — Nº USP: `[00000000]`
+**Autor:** João Pedro Nossa Silva — Nº USP: `13683070`
 
 ---
 

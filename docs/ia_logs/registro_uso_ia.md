@@ -1,6 +1,8 @@
 # Registro de Uso de Inteligência Artificial — PSI3442 (P2)
 
-Conforme exigência da Seção 5 do enunciado (`enunciado_p2_psi3442_v2.5.md`), este documento registra as ferramentas de IA utilizadas, prompts relevantes, artefatos produzidos e revisões realizadas pela equipe.
+**Autor:** João Pedro Nossa Silva — Nº USP: `13683070`
+
+Conforme exigência da Seção 5 do enunciado (`enunciado_p2_psi3442_v2.5.md`), este documento registra as ferramentas de IA utilizadas, prompts relevantes, artefatos produzidos e revisões realizadas.
 
 ---
 
@@ -20,7 +22,7 @@ Conforme exigência da Seção 5 do enunciado (`enunciado_p2_psi3442_v2.5.md`), 
   - `docs/intermediaria/especificacao_projeto1_p01_p06.md` — especificação técnica, justificativas fundamentadas em especificações oficiais do DJI Mini 4 Pro e regras de aceitação para a entrega intermediária.
   - `docs/ia_logs/registro_uso_ia.md` — início do registro contínuo de uso de IA.
 - **Verificações e revisões humanas pendentes pela equipe:**
-  - [ ] Preencher nomes e números USP dos integrantes em `docs/intermediaria/especificacao_projeto1_p01_p06.md`.
+  - [x] Preencher nome e número USP em `docs/intermediaria/especificacao_projeto1_p01_p06.md` (`João Pedro Nossa Silva — 13683070`).
   - [ ] Confirmar junto aos docentes/laboratório o controle remoto disponível (RC-N2 vs. RC 2) e o aparelho Android `arm64-v8a` para os voos reais.
   - [ ] Aferir `floor_to_reference_resting_offset_m` no exemplar físico do Mini 4 Pro antes dos testes.
   - [ ] Validar os limites de *geofence* na sala de aula real e revisar se os valores de P05 estão adequados após a Etapa 2 (simulação).
@@ -60,7 +62,7 @@ Conforme exigência da Seção 5 do enunciado (`enunciado_p2_psi3442_v2.5.md`), 
   - `docs/intermediaria/entrega_intermediaria_arquitetura.md` — documento consolidado da entrega intermediária com matriz de rastreabilidade, riscos (modelo espiral) e plano de implementação/testes.
 - **Verificações humanas pendentes pela equipe:**
   - [ ] Importar os arquivos `.sysml` no SysON (`https://mbse-syson.org/`), verificar a resolução de diagramas e exportar as vistas nativas para `models/views/`.
-  - [ ] Preencher nomes e números USP dos integrantes em `docs/intermediaria/entrega_intermediaria_arquitetura.md`.
+  - [x] Preencher nome e número USP em `docs/intermediaria/entrega_intermediaria_arquitetura.md` (`João Pedro Nossa Silva — 13683070`).
 
 ---
 
@@ -116,7 +118,7 @@ Conforme exigência da Seção 5 do enunciado (`enunciado_p2_psi3442_v2.5.md`), 
   - `README.md` e `requirements.txt` na raiz do repositório (`R09` — instalação, versões exatas e comandos de reprodução).
   - `docs/final/relatorio_final_psi3442_p2.md` — relatório final completo com iterações do modelo espiral, metodologia de validação independente e incerteza dos `5 cm`, tabelas de resultados dos 11 cenários simulados, matriz de rastreabilidade final, seção técnico-econômica (≤ 2 páginas) e referências.
 - **Pendências presenciais da equipe antes do envio do ZIP final no Moodle:**
-  - [ ] Preencher nomes e números USP dos integrantes no relatório final e na entrega intermediária.
+  - [x] Preencher nome e número USP no relatório final e na entrega intermediária (`João Pedro Nossa Silva — 13683070`).
   - [ ] Compilar o APK no Android Studio, executar bancada (`bench_axis_check.py`) e os voos reais dos Projetos 1 e 2 (`logs/real_flight/`).
   - [ ] Atualizar a Tabela 5.3 do relatório final com os resultados dos voos reais e gravar o vídeo narrado (≤ 2min30s) em `media/videos/`.
 

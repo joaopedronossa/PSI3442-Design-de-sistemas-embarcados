@@ -5,10 +5,7 @@
 **Aeronave:** DJI Mini 4 Pro (integração via DJI Mobile SDK v5 para Android + controle compatível RC-N2/RC-N3)  
 **Arquivo de configuração associado:** [`config/projeto1_quadrado/mission_config.json`](../../config/projeto1_quadrado/mission_config.json)
 
-> **Identificação da Equipe (preencher antes da submissão):**
-> - Integrante 1: `[Nome completo]` — Nº USP: `[00000000]`
-> - Integrante 2: `[Nome completo]` — Nº USP: `[00000000]`
-> - Integrante 3: `[Nome completo]` — Nº USP: `[00000000]`
+**Autor:** João Pedro Nossa Silva — Nº USP: `13683070`
 
 ---
 
