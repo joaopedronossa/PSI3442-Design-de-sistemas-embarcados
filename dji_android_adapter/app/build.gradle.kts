@@ -57,6 +57,7 @@ android {
     // Regra oficial do DJI MSDK v5 para preservar símbolos nativos das bibliotecas DJI
     packaging {
         jniLibs {
+            useLegacyPackaging = true
             keepDebugSymbols += listOf(
                 "*/*/libconstants.so",
                 "*/*/libdji_innertools.so",
