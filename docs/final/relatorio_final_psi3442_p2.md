@@ -5,7 +5,8 @@
 **Docente:** Prof. Dr. Marcelo Knörich Zuffo (`mkzuffo@usp.br`)  
 **Referência:** Enunciado Versão 2.5 ([`docs/referencias/enunciado_p2_psi3442_v2.5.md`](../referencias/enunciado_p2_psi3442_v2.5.md))
 
-**Autor:** João Pedro Nossa Silva — Nº USP: `13683070`
+**Autor:** João Pedro Nossa Silva — Nº USP: `13683070`  
+**Repositório Git:** <https://github.com/joaopedronossa/PSI3442-Design-de-sistemas-embarcados>
 
 ---
 
