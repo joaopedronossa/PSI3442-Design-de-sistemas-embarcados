@@ -25,15 +25,19 @@
   <!-- Legenda -->
   <rect x="24" y="68" width="1332" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
   <rect x="38" y="76" width="14" height="14" rx="3" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
-  <text x="58" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#166534">Implementado e Testado (10/10 testes passando)</text>
+  <text x="58" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#166534">Núcleo Base P1 &amp; Simulação 3D (28/28 testes OK)</text>
 
-  <rect x="390" y="76" width="14" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-  <text x="410" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1e3a8a">Planejado Etapa 4 (Adaptador DJI Real MSDK v5)</text>
+  <rect x="372" y="76" width="14" height="14" rx="3" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
+  <text x="392" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#581c87">Módulos Projeto 2 (Percepção &amp; Balões)</text>
 
-  <rect x="755" y="76" width="14" height="14" rx="3" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.5"/>
-  <text x="775" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#581c87">Planejado Projeto 2 (Percepção e Missão Balões)</text>
+  <rect x="656" y="76" width="14" height="14" rx="3" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="676" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#065f46">Contrato Único (DroneAdapter)</text>
 
-  <text x="1120" y="87" font-family="Consolas, monospace" font-size="11" fill="#475569">Taxa controle: 20 Hz (dt=50 ms)</text>
+  <rect x="892" y="76" width="14" height="14" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="912" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#1e3a8a">Pilha DJI Real (MSDK v5 + WebSocket)</text>
+
+  <rect x="1166" y="76" width="14" height="14" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="1186" y="87" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#334155">Hardware DJI (20 Hz)</text>
 
   <!-- CAMADA 1: CONFIGURACAO E EXECUTAVEIS -->
   <rect x="24" y="108" width="1332" height="122" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
@@ -151,7 +155,7 @@
   <rect x="706" y="658" width="650" height="178" rx="10" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
   <rect x="706" y="658" width="650" height="32" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
   <text x="1031" y="679" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1e3a8a">
-    BACKEND B — VOO REAL DJI MINI 4 PRO (Planejado Etapa 4)
+    BACKEND B — VOO REAL DJI MINI 4 PRO (Implementado; Validação Física em Lab)
   </text>
 
   <rect x="722" y="704" width="212" height="118" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>

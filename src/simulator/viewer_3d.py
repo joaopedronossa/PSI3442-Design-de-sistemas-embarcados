@@ -232,6 +232,12 @@ _VIEWER_HTML = r"""<!doctype html>
   </div>
   <aside>
     <div class="card">
+      <h3>Cenário Selecionado</h3>
+      <div class="kv"><span>Projeto</span><span id="stProj">—</span></div>
+      <div class="kv"><span>Ambiente / Escala</span><span id="stEnv">—</span></div>
+      <div class="kv"><span>Semente / Veredito</span><span id="stSeed">—</span></div>
+    </div>
+    <div class="card">
       <h3>Estado da Missão</h3>
       <div class="kv"><span>Estado</span><span id="stState" class="badge ok">—</span></div>
       <div class="kv"><span>Tempo</span><span id="stTime">0.00 s</span></div>
@@ -309,6 +315,17 @@ cv.addEventListener('wheel', e => {
   e.preventDefault();
   cam.dist = Math.max(0.65, Math.min(12.0, cam.dist * (1 + Math.sign(e.deltaY) * 0.12)));
 }, { passive: false });
+cv.addEventListener('touchstart', e => {
+  if (e.touches.length === 1) { dragging = true; lastMx = e.touches[0].clientX; lastMy = e.touches[0].clientY; }
+}, { passive: true });
+window.addEventListener('touchend', () => dragging = false);
+cv.addEventListener('touchmove', e => {
+  if (!dragging || e.touches.length !== 1) return;
+  const dx = e.touches[0].clientX - lastMx, dy = e.touches[0].clientY - lastMy;
+  lastMx = e.touches[0].clientX; lastMy = e.touches[0].clientY;
+  cam.azim -= dx * 0.008;
+  cam.elev = Math.max(0.05, Math.min(1.52, cam.elev + dy * 0.008));
+}, { passive: true });
 
 function setCameraPreset(mode) {
   viewMode = mode;
@@ -620,17 +637,32 @@ function render(now) {
 }
 
 async function loadRun(id) {
-  const r = await fetch('/api/run?id=' + encodeURIComponent(id));
-  runData = await r.json();
+  if (window.__STANDALONE_DATA__ && window.__STANDALONE_DATA__.payloads[id]) {
+    runData = window.__STANDALONE_DATA__.payloads[id];
+  } else {
+    const r = await fetch('/api/run?id=' + encodeURIComponent(id));
+    runData = await r.json();
+  }
   simTime = 0;
   playing = true;
   document.getElementById('btnPlay').textContent = '⏸ Pausar';
+  const sm = runData.summary || {};
+  document.getElementById('stProj').textContent = sm.project === 'projeto2_baloes' ? 'Projeto 2 (Balões)' : 'Projeto 1 (Quadrado)';
+  const ts = sm.time_scale != null ? `${sm.time_scale}x` : '1x';
+  document.getElementById('stEnv').textContent = `${sm.environment || 'simulation'} (${ts})`;
+  const seed = sm.seed != null ? `seed ${sm.seed}` : '—';
+  const verdict = sm.final_state === 'FAILSAFE' ? 'FAILSAFE OK' : (sm.success ? 'PASS' : (sm.final_state || '?'));
+  document.getElementById('stSeed').textContent = `${seed} • ${verdict}`;
   setCameraPreset('3d');
 }
 
 async function init() {
-  const r = await fetch('/api/runs');
-  runsList = await r.json();
+  if (window.__STANDALONE_DATA__) {
+    runsList = window.__STANDALONE_DATA__.runs;
+  } else {
+    const r = await fetch('/api/runs');
+    runsList = await r.json();
+  }
   const sel = document.getElementById('runSelect');
   sel.innerHTML = '';
   for (const item of runsList) {
@@ -653,6 +685,45 @@ init();
 </body>
 </html>
 """
+
+
+def _round_compact(obj: Any) -> Any:
+    if isinstance(obj, float):
+        return round(obj, 4)
+    if isinstance(obj, dict):
+        return {k: _round_compact(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_round_compact(v) for v in obj]
+    return obj
+
+
+def export_standalone_html(output_path: Path, max_frames_per_run: int = 800) -> Path:
+    """Exporta um único arquivo HTML 100% offline com todos os cenários embutidos."""
+    runs = list_available_runs()
+    payloads: dict[str, Any] = {}
+    for item in runs:
+        run_id = item["id"]
+        payload = load_run_payload(run_id)
+        frames = payload.get("frames", [])
+        if len(frames) > max_frames_per_run:
+            step = max(1, len(frames) // max_frames_per_run)
+            sampled = frames[::step]
+            if sampled[-1] is not frames[-1]:
+                sampled.append(frames[-1])
+            payload["frames"] = sampled
+        payloads[run_id] = _round_compact(payload)
+
+    embedded_json = json.dumps(
+        {"runs": runs, "payloads": payloads},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", r"<\/")
+
+    inject = f"<script>window.__STANDALONE_DATA__ = {embedded_json};</script>\n<script>"
+    standalone_html = _VIEWER_HTML.replace("<script>", inject, 1)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(standalone_html, encoding="utf-8")
+    return output_path
 
 
 def start_viewer_server(host: str = "127.0.0.1", port: int = 8090) -> ThreadingHTTPServer:
@@ -702,7 +773,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Visualizador 3D interativo dos voos PSI3442.")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8090)
+    parser.add_argument(
+        "--export-html",
+        type=Path,
+        default=None,
+        help="Exporta o simulador 3D como arquivo HTML único 100%% offline com todos os cenários.",
+    )
     args = parser.parse_args(argv)
+
+    if args.export_html is not None:
+        out = export_standalone_html(args.export_html)
+        size_kb = out.stat().st_size / 1024.0
+        print(f"[PSI3442 Viewer 3D] HTML standalone exportado em: {out} ({size_kb:.1f} KB)", flush=True)
+        return 0
 
     srv = start_viewer_server(host=args.host, port=args.port)
     print(f"[PSI3442 Viewer 3D] Rodando em http://{args.host}:{args.port} (Ctrl+C para encerrar)", flush=True)

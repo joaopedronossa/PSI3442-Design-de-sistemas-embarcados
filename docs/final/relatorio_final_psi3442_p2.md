@@ -33,6 +33,41 @@ A arquitetura foi modelada em **SysML 2.0** (compatível com importação textua
 
 **Reutilização efetiva verificada no código:** `IndoorStateEstimator`, `PositionVelocityController`, `DroneAdapter`, `DjiBridgeAdapter`, `dji_android_adapter` e toda a lógica de segurança indoor (`use_gnss_rth = false`, watchdog de link, pouso suave em duas etapas e `geofence`) são **compartilhados diretamente** entre `SquareMissionSupervisor` (Projeto 1) e `BalloonMissionSupervisor` (Projeto 2).
 
+### 2.1. Diagrama SysML 2.0 — Nível 0 (Contexto, Fronteira e Fluxos)
+
+![Figura 1 — Diagrama SysML 2.0 (Nível 0): Contexto, Fronteira, Fluxos e Requisitos](../../models/views/diagrama_nivel_0_contexto.svg)
+
+**Legenda de cores (Nível 0):**
+- 🔷 **Azul-marinho (SOI):** Sistema de Interesse (`SistemaAutonomoRiscoBaloeiro`), fronteira física/lógica e função global `ExecutarMissoesAutonomasIndoor`.
+- 🟦 **Azul:** Ator `OperadorHumano` e fluxos bidirecionais de comando (`START/ABORT`), configuração e logs.
+- 🟧 **Laranja:** `FonteEnergiaBateria` e fluxo de energia elétrica (`Li-Po`, limites de decolagem ≥ 35% e failsafe ≤ 20%).
+- 🟩 **Verde:** `AmbienteFisicoSalaDeAula` (cena visual, piso/VPS, obstáculos e empuxo 3D sem GNSS).
+- 🟨 **Âmbar tracejado:** `AmbienteSimulacao3D` — ambiente opcional de pré-voo plugado via `DroneAdapter` (separado do voo real).
+- 🟥 **Vermelho tracejado:** `ValidacaoIndependente` — medição externa estritamente isolada do controle (Regra `R05`).
+- ⬜ **Cinza** / 🟪 **Roxo:** Requisitos do Projeto 1 (`P01–P06`) e do Projeto 2 (`R01–R09`).
+
+### 2.2. Diagrama SysML 2.0 — Nível 1 (Arquitetura Funcional, Alocação e Reutilização)
+
+![Figura 2 — Diagrama SysML 2.0 (Nível 1): Decomposição Funcional, Alocação e Reutilização P1 ↔ P2](../../models/views/diagrama_nivel_1_arquitetura.svg)
+
+**Legenda de cores (Nível 1):**
+- 🟩 **Verde (100% Reutilizada P1 + P2):** `F5` (Controle de voo e pouso suave), `F7` (Observabilidade e logs) e módulo `Virtual Stick + Watchdog` no Android.
+- 🟦 **Azul (Reutilizada + Estendida P1 → P2):** `F1` (Aquisição MSDK v5), `F3` (Estimação indoor + distância 5 cm), `F4` (Planejamento) e `F6` (Supervisão, cronômetro `60 s` e failsafe), além da `MaquinaEstadosProjeto1`.
+- 🟪 **Roxo (Específica do Projeto 2):** `F2` (Percepção e classificação de balões por câmera) e `MaquinaEstadosProjeto2`.
+- ⬜ **Cinza (Hardware DJI):** Cadeia fechada `ControleRemotoRCN2 ↔ AeronaveDJIMini4Pro` (sem código embarcado no controlador de voo).
+- 🟨 **Âmbar tracejado:** `Simulador3DLocal` plugável pela mesma interface `DroneAdapter`.
+
+### 2.3. Diagrama SysML 2.0 — Nível n / 2 (Implementação, Contratos SI e Arquivos)
+
+![Figura 3 — Diagrama SysML 2.0 (Nível 2 / Implementação): Módulos, Contratos SI, Taxas e Arquivos](../../models/views/diagrama_nivel_2_implementacao.svg)
+
+**Legenda de cores (Nível n / Implementação):**
+- 🟩 **Verde:** Núcleo base reutilizável do Projeto 1 (`src/mission_core/`), executáveis de configuração e Backend A de Simulação 3D (`SimAdapter` + `Mini4ProSimulator`).
+- 🟪 **Roxo:** Módulos específicos do Projeto 2 (`Mod_BalloonPerceptionP2`, `distance_estimator.py` e `run_balloon_mission.py`).
+- ❇️ **Verde-esmeralda (Camada 3):** Contrato único de abstração `DroneAdapter` — isola lógica de missão de hardware/simulador e impede vazamento de ground truth (`R05`).
+- 🟦 **Azul (Backend B — Voo Real):** Pilha DJI real (`DjiBridgeAdapter` em Python + App `Android MSDK v5` em Kotlin via WebSocket a `20 Hz` com watchdog local).
+- ⬜ **Cinza:** Hardware físico `RC-N2 (USB AOA) ↔ Enlace O4 ↔ DJI Mini 4 Pro`.
+
 ---
 
 ## 3. Integração com a Plataforma DJI (`Mini 4 Pro + RC-N2 + MSDK v5`)
@@ -82,7 +117,7 @@ Como a estimativa interna não comprova isoladamente o requisito:
 
 ## 5. Resultados Quantitativos de Verificação (Simulação vs. Voo Real)
 
-> **Separação explícita de ambientes (`P06`, Seção 7):** todos os resultados quantitativos nas tabelas 5.1 e 5.2 foram obtidos em **simulação 3D (`environment = simulation`, `time_scale = 50,0x`)**, gravados em `logs/simulation/`. Eles **não** substituem a demonstração obrigatória em voo real (Tabela 5.3). Toda a suíte automatizada executa **28/28 testes aprovados** (`python -m unittest discover -s tests -v`).
+> **Separação explícita de ambientes (`P06`, Seção 7):** todos os resultados quantitativos nas tabelas 5.1 e 5.2 foram obtidos em **simulação 3D (`environment = simulation`, `time_scale = 50,0x`)**, gravados em `logs/simulation/`. Eles **não** substituem a demonstração obrigatória em voo real (Tabela 5.4). Toda a suíte automatizada executa **28/28 testes aprovados** (`python -m unittest discover -s tests -v`).
 
 ### 5.1. Projeto 1 — Simulação 3D (`logs/simulation/projeto1/`)
 
@@ -107,7 +142,13 @@ Como a estimativa interna não comprova isoladamente o requisito:
 
 *Teste adicional de robustez (`test_auto_diameter_parallax_handles_non_nominal_19cm_balloon`):* bexiga real de `19 cm` com configuração nominal de `24 cm` — o estimador de paralaxe ativa calibrou o diâmetro em voo para `~0,19 m`, concluindo `60,05 s` em `0 < d ≤ 0,05 m` com **0 colisões**.
 
-### 5.3. Registro de Validação em Voo Real (`logs/real_flight/` — preencher após o ensaio físico)
+### 5.3. Simulador 3D Interativo Standalone (Inspeção Offline de Todos os Cenários)
+Para permitir a inspeção interativa e reproduzível de todos os cenários simulados sem exigir instalação de Python, servidor local ou acesso à internet, o visualizador 3D ([`src/simulator/viewer_3d.py`](../../src/simulator/viewer_3d.py)) gera uma aplicação web autônoma em arquivo único: **[`docs/simulador_3d_interativo_psi3442.html`](../simulador_3d_interativo_psi3442.html)** (`python -m src.simulator.viewer_3d --export-html docs/simulador_3d_interativo_psi3442.html`).
+
+- **Cobertura completa:** embute todos os **12 cenários simulados** (os 4 do Projeto 1 e os 8 do Projeto 2, incluindo múltiplos alvos vermelhos e não-alvos, iluminação/oclusão, obstáculos, perda de detecção e falhas de link/bateria).
+- **Interatividade 3D offline:** câmera orbital livre (mouse ou toque), presets (*3D Perspectiva*, *Topo XY*, *Zoom Lateral 5 cm* e *Seguir Drone*), renderização do DJI Mini 4 Pro com o envelope externo das hélices (`298 × 373 × 101 mm`), trajetória estimada vs. verdade de referência, controle de velocidade (`1x` a `50x`), linha do tempo navegável, barra de permanência de `60 s` e log cronológico de eventos de supervisão.
+
+### 5.4. Registro de Validação em Voo Real (`logs/real_flight/` — preencher após o ensaio físico)
 
 | Ensaio Físico (`environment = real_flight`, `time_scale = 1,0x`) | Diretório de Logs | Critério Principal | Resultado Obtido | Status |
 |---|---|---|---|---|
@@ -134,8 +175,8 @@ Como a estimativa interna não comprova isoladamente o requisito:
 | **R05** | `F3` | `AplicacaoMissaoPython` (isolado de GT) | `distance_estimator.py`, `balloon_sim_adapter.py`, `balloon_world.py` | `ground_truth_eval.csv` isolado; erro médio `0,5–0,6 mm` nos cenários simulados |
 | **R06** | `F4`, `F6` | `AplicacaoMissaoPython` | `balloon_planner.py` (`_apply_repulsion_enu`), `balloon_supervisor.py` | `test_scenario_02` e `test_scenario_05_target_near_obstacle_r06` (`0` colisões, `0` intrusões) |
 | **R07** | `F1`, `F6` | `AdaptadorAndroidMSDKv5` + `AplicacaoMissaoPython` | `DjiControllerBridge.kt` (watchdog), `dji_adapter.py`, `balloon_supervisor.py` | `test_telemetry_timeout_and_android_watchdog`, `test_scenario_06`, `test_scenario_07` |
-| **R08** | `F7` / `Leaf_RecordTelemetryEventsAndSummary` | `EstacaoOperador` | `balloon_logger.py`, `live_dashboard.py` (`http://127.0.0.1:8080`) | `test_live_dashboard_http_r08` + `mission_report.svg` e CSV/JSONL/JSON |
-| **R09** | Todos | `AplicacaoMissaoPython` + `Simulador3DLocal` | `README.md`, `requirements.txt`, `dji_android_adapter/README.md` | `test_reproducibility_with_same_seed`, `test_scenario_01_single_balloon_and_reproducibility` (`28/28` OK) |
+| **R08** | `F7` / `Leaf_RecordTelemetryEventsAndSummary` | `EstacaoOperador` | `balloon_logger.py`, `live_dashboard.py` (`http://127.0.0.1:8080`), `viewer_3d.py` | `test_live_dashboard_http_r08` + `mission_report.svg`, CSV/JSONL/JSON e `docs/simulador_3d_interativo_psi3442.html` |
+| **R09** | Todos | `AplicacaoMissaoPython` + `Simulador3DLocal` | `README.md`, `requirements.txt`, `dji_android_adapter/README.md`, `viewer_3d.py` (`--export-html`) | `test_reproducibility_with_same_seed`, `test_scenario_01_single_balloon_and_reproducibility` (`28/28` OK) + HTML 3D standalone |
 
 ---
 

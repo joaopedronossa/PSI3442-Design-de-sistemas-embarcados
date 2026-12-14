@@ -178,7 +178,7 @@
   <text x="818" y="584" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Modela latência de 80 ms, quantização 1 dm do sensor inferior, deriva barométrica e ruído VPS.</text>
   <text x="818" y="604" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#1e293b">• Injeta rajadas, perda de link e queda de bateria com semente determinística (R09).</text>
   <text x="818" y="624" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#92400e">• Separa TelemetryFrame (algoritmo) de SimGroundTruth (apenas auditoria pós-voo — R05).</text>
-  <text x="818" y="646" font-family="Consolas, monospace" font-size="10.5" fill="#78350f">Status atual: IMPLEMENTADO E VERIFICADO (10/10 testes OK, escala 50x registrada em logs/simulation/)</text>
+  <text x="818" y="646" font-family="Consolas, monospace" font-size="10.2" fill="#78350f">Status: IMPLEMENTADO E VERIFICADO (28/28 testes OK | logs/simulation/)</text>
 
   <!-- SETAS INTERNAS DE FLUXO -->
   <!-- F1 -> F2/F3 (Wi-Fi Python <-> Android) -->
